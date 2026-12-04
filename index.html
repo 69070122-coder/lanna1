@@ -185,42 +185,43 @@
 
             .header-banner * {
                 color: #1a1a1a !important;
-            }
-
-            .badge-accent {
-                border: 1px solid #8B2626 !important;
-                background: #fff !important;
-                color: #8B2626 !important;
-            }
-        }
-
-        /* Dedicated Fixed-Width A4 Export Document Styling (760px exact width) */
-        #pdfExportSandbox {
+        /* Dedicated Fixed-Width A4 Export Document Styling (794px exact A4 width) */
+        #pdfExportOverlayHost {
             position: fixed;
-            left: -10000px;
+            inset: 0;
             top: 0;
-            width: 760px;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             background: #FFFFFF;
-            z-index: -9999;
-            pointer-events: none;
+            z-index: 9999;
+            overflow: auto;
+            margin: 0;
+            padding: 0;
         }
 
-        .a4-export-sheet {
-            width: 760px;
-            max-width: 760px;
-            box-sizing: border-box;
-            background: #FFFFFF;
-            color: #111827;
-            font-family: 'Sarabun', sans-serif;
-            font-size: 13.5px;
-            line-height: 1.55;
-            padding: 6px 8px;
-        }
-
+        .a4-export-sheet,
         .a4-export-sheet * {
+            font-family: 'Tahoma', 'Leelawadee UI', 'Thonburi', 'Noto Sans Thai', sans-serif !important;
+            letter-spacing: 0px !important;
+            word-spacing: normal !important;
+            font-kerning: none !important;
+            font-variant-ligatures: none !important;
+            text-rendering: geometricPrecision !important;
             box-sizing: border-box;
             overflow-wrap: break-word;
             word-wrap: break-word;
+        }
+
+        .a4-export-sheet {
+            width: 794px;
+            max-width: 794px;
+            margin: 0;
+            background: #FFFFFF;
+            color: #111827;
+            font-size: 13.5px;
+            line-height: 1.6;
+            padding: 36px 44px;
         }
 
         .a4-export-header {
@@ -248,7 +249,6 @@
             display: inline-block;
             background: #8B2626;
             color: #FFFFFF;
-            font-family: 'Prompt', sans-serif;
             font-weight: 700;
             font-size: 12px;
             padding: 2px 10px;
@@ -265,7 +265,7 @@
             min-height: 68px;
             white-space: pre-wrap;
             font-size: 13px;
-            line-height: 1.55;
+            line-height: 1.6;
             color: #111827;
         }
 
@@ -788,282 +788,9 @@
         const textareaIds = ['m1_q1', 'm1_q2', 'm2_q2', 'm2_q3', 'm3_q1', 'm3_q2'];
 
         /**
-         * Initialize application on DOM load
-         */
-        document.addEventListener('DOMContentLoaded', () => {
-            loadFromLocalStorage();
-            bindEventListeners();
-            syncPrintViews();
-        });
-
-        /**
-         * Load saved data from localStorage and populate UI
-         */
-        function loadFromLocalStorage() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    formState = { ...defaultState, ...parsed };
-                }
-            } catch (e) {
-                console.error('Error loading from localStorage:', e);
-            }
-
-            // Populate text inputs & textareas
-            document.getElementById('firstName').value = formState.firstName || '';
-            document.getElementById('lastName').value = formState.lastName || '';
-            document.getElementById('groupSelect').value = formState.group || '';
-
-            textareaIds.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.value = formState[id] || '';
-                    autoResizeTextarea(el);
-                }
-            });
-
-            // Populate classroom radio buttons
-            if (formState.classroom) {
-                const radio = document.querySelector(`input[name="classroom"][value="${formState.classroom}"]`);
-                if (radio) radio.checked = true;
-            }
-
-            // Populate images
-            updateImageUI('3D', formState.img3D);
-            updateImageUI('2D', formState.img2D);
-        }
-
-        /**
-         * Save current formState to localStorage with visual status feedback
-         */
-        function saveToLocalStorage() {
-            const statusEl = document.getElementById('saveStatus');
-            statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-amber-300"></i><span>กำลังบันทึก...</span>`;
-            statusEl.className = "flex items-center gap-1.5 text-xs bg-amber-950/80 text-amber-200 border border-amber-600/50 px-3 py-1 rounded-full transition-all duration-300";
-
-            clearTimeout(saveTimeout);
-            saveTimeout = setTimeout(() => {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(formState));
-                    statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>บันทึกข้อมูลอัตโนมัติแล้ว</span>`;
-                    statusEl.className = "flex items-center gap-1.5 text-xs bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 px-3 py-1 rounded-full transition-all duration-300";
-                } catch (e) {
-                    console.error('LocalStorage quota exceeded or error:', e);
-                    statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-400"></i><span>พื้นที่จัดเก็บเต็ม</span>`;
-                    statusEl.className = "flex items-center gap-1.5 text-xs bg-red-950/80 text-red-200 border border-red-700/50 px-3 py-1 rounded-full transition-all duration-300";
-                    showToast('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม กรุณาลดขนาดรูปภาพ', 'error');
-                }
-                syncPrintViews();
-            }, 250);
-        }
-
-        /**
-         * Bind all input, select, radio, and file upload events
-         */
-        function bindEventListeners() {
-            // Text inputs & Select
-            document.getElementById('firstName').addEventListener('input', (e) => {
-                formState.firstName = e.target.value;
-                saveToLocalStorage();
-            });
-
-            document.getElementById('lastName').addEventListener('input', (e) => {
-                formState.lastName = e.target.value;
-                saveToLocalStorage();
-            });
-
-            document.getElementById('groupSelect').addEventListener('change', (e) => {
-                formState.group = e.target.value;
-                saveToLocalStorage();
-            });
-
-            // Classroom Radio Buttons
-            document.querySelectorAll('input[name="classroom"]').forEach(radio => {
-                radio.addEventListener('change', (e) => {
-                    formState.classroom = e.target.value;
-                    saveToLocalStorage();
-                });
-            });
-
-            // Textareas with auto-resize
-            textareaIds.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.addEventListener('input', (e) => {
-                        formState[id] = e.target.value;
-                        autoResizeTextarea(e.target);
-                        saveToLocalStorage();
-                    });
-                }
-            });
-
-            // File Upload Inputs for 3D and 2D Drawings
-            document.getElementById('inputImg3D').addEventListener('change', (e) => handleImageUpload(e, '3D'));
-            document.getElementById('inputImg2D').addEventListener('change', (e) => handleImageUpload(e, '2D'));
-        }
-
-        /**
-         * Automatically adjust textarea height based on content
-         */
-        function autoResizeTextarea(el) {
-            el.style.height = 'auto';
-            const minHeight = el.rows * 32;
-            el.style.height = Math.max(el.scrollHeight, minHeight) + 'px';
-        }
-
-        /**
-         * Compress and resize uploaded image via Canvas so it fits comfortably in localStorage
-         */
-        function handleImageUpload(event, type) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            if (!file.type.startsWith('image/')) {
-                showToast('กรุณาเลือกไฟล์รูปภาพเท่านั้น', 'error');
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const MAX_WIDTH = 900;
-                    const MAX_HEIGHT = 900;
-                    let width = img.width;
-                    let height = img.height;
-
-                    if (width > height) {
-                        if (width > MAX_WIDTH) {
-                            height *= MAX_WIDTH / width;
-                            width = MAX_WIDTH;
-                        }
-                    } else {
-                        if (height > MAX_HEIGHT) {
-                            width *= MAX_HEIGHT / height;
-                            height = MAX_HEIGHT;
-                        }
-                    }
-
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = '#FFFFFF';
-                    ctx.fillRect(0, 0, width, height);
-                    ctx.drawImage(img, 0, 0, width, height);
-
-                    // Export compressed JPEG base64 string
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
-
-                    if (type === '3D') {
-                        formState.img3D = compressedDataUrl;
-                    } else {
-                        formState.img2D = compressedDataUrl;
-                    }
-
-                    updateImageUI(type, compressedDataUrl);
-                    saveToLocalStorage();
-                    showToast(`อัปโหลดและบันทึกรูปภาพ ${type} เรียบร้อยแล้ว`);
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        /**
-         * Update image preview UI elements
-         */
-        function updateImageUI(type, dataUrl) {
-            const imgEl = document.getElementById(`img${type}`);
-            const placeholderEl = document.getElementById(`placeholder${type}`);
-            const clearBtn = document.getElementById(`clearImg${type}`);
-
-            if (dataUrl) {
-                imgEl.src = dataUrl;
-                imgEl.classList.remove('hidden');
-                placeholderEl.classList.add('hidden');
-                clearBtn.classList.remove('hidden');
-            } else {
-                imgEl.src = '';
-                imgEl.classList.add('hidden');
-                placeholderEl.classList.remove('hidden');
-                clearBtn.classList.add('hidden');
-            }
-        }
-
-        /**
-         * Remove attached image
-         */
-        function clearImage(type) {
-            if (type === '3D') {
-                formState.img3D = '';
-                document.getElementById('inputImg3D').value = '';
-            } else {
-                formState.img2D = '';
-                document.getElementById('inputImg2D').value = '';
-            }
-            updateImageUI(type, '');
-            saveToLocalStorage();
-            showToast(`ลบรูปภาพ ${type} แล้ว`);
-        }
-
-        /**
-         * Sync form inputs to print-ready static containers
-         */
-        function syncPrintViews() {
-            // Sync Classroom display for print & PDF
-            const printClassEl = document.getElementById('printClassroomDisplay');
-            if (printClassEl) {
-                printClassEl.textContent = formState.classroom ? `ห้อง ${formState.classroom}` : 'ไม่ได้ระบุห้องเรียน';
-            }
-
-            // Sync Group display for print & PDF (avoids <select> clipping in html2canvas)
-            const printGroupEl = document.getElementById('printGroupDisplay');
-            if (printGroupEl) {
-                printGroupEl.textContent = formState.group ? formState.group : 'ไม่ได้ระบุกลุ่ม';
-            }
-
-            // Sync Textareas to Print Answer Boxes
-            textareaIds.forEach(id => {
-                const printBox = document.getElementById(`print_${id}`);
-                if (printBox) {
-                    const val = (formState[id] || '').trim();
-                    if (val) {
-                        printBox.textContent = val;
-                        printBox.classList.remove('print-answer-empty');
-                    } else {
-                        printBox.textContent = '';
-                        printBox.classList.add('print-answer-empty');
-                    }
-                }
-            });
-        }
-
-        /**
-         * Prepare view and trigger browser print
-         */
-        function handlePrint() {
-            syncPrintViews();
-            window.print();
-        }
-
-        /**
-         * Escape HTML special characters safely for clean A4 export rendering
-         */
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        /**
-         * Build a dedicated fixed-width (760px) clean A4 HTML document structure
-         * so html2pdf renders identically on mobile phones and desktops without clipping
+         * Build a dedicated fixed-width (794px) clean A4 HTML document structure
+         * using system Thai fonts (Tahoma / Leelawadee UI / Thonburi) so html2pdf
+         * renders Thai vowels/tone marks accurately with zero viewport clipping
          */
         function buildCleanA4ExportHTML() {
             const firstName = escapeHtml((formState.firstName || '').trim()) || '........................................';
@@ -1091,27 +818,27 @@
                 <div class="a4-export-sheet">
                     <!-- Header Banner -->
                     <div class="a4-export-header">
-                        <div style="display: inline-block; border: 1px solid #8B2626; color: #8B2626; font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 700; padding: 2px 12px; border-radius: 999px; margin-bottom: 6px;">
+                        <div style="display: inline-block; border: 1px solid #8B2626; color: #8B2626; font-size: 11px; font-weight: 700; padding: 2px 12px; border-radius: 999px; margin-bottom: 6px;">
                             ✦ MATH LANNA CAMP ✦
                         </div>
-                        <div style="font-family: 'Noto Serif Thai', 'Prompt', sans-serif; font-size: 19px; font-weight: 700; color: #3E2723; line-height: 1.35; margin-bottom: 6px;">
+                        <div style="font-size: 18px; font-weight: 700; color: #3E2723; line-height: 1.4; margin-bottom: 6px;">
                             กิจกรรมการเรียนรู้ “วิถีล้านนากับการศึกษาเชิงคณิตศาสตร์”
                         </div>
-                        <div style="display: inline-block; background: #8B2626; color: #FFFFFF; font-family: 'Prompt', sans-serif; font-size: 13.5px; font-weight: 600; padding: 4px 14px; border-radius: 6px; margin-bottom: 8px;">
+                        <div style="display: inline-block; background: #8B2626; color: #FFFFFF; font-size: 13.5px; font-weight: 700; padding: 4px 14px; border-radius: 6px; margin-bottom: 8px;">
                             ฐาน : โคมล้านนา รูปทรงเรขาคณิตที่สะท้อนความเชื่อแบบล้านนา
                         </div>
-                        <div style="font-size: 11.5px; color: #374151; line-height: 1.45;">
+                        <div style="font-size: 11.5px; color: #374151; line-height: 1.5;">
                             โดยความร่วมมือของ งานห้องเรียนพิเศษฯ กลุ่มสาระการเรียนรู้คณิตศาสตร์ โรงเรียนพิจิตรพิทยาคม สพม.พิจิตร<br/>
                             และ วิทยากรค่าย “สพฐ.สร้างสรรค์ปันสุข” สพป.เชียงใหม่ 2
                         </div>
-                        <div style="font-size: 12px; font-weight: 600; color: #8B2626; margin-top: 5px;">
+                        <div style="font-size: 12px; font-weight: 700; color: #8B2626; margin-top: 5px;">
                             วันที่ 7 ธันวาคม พ.ศ. 2569 &nbsp;|&nbsp; ณ ศูนย์วัฒนธรรม มหาวิทยาลัยแม่โจ้ จ.เชียงใหม่
                         </div>
                     </div>
 
                     <!-- Student Information Card -->
                     <div class="a4-export-card" style="border: 1.5px solid #AA8220;">
-                        <div style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 14px; color: #3E2723; border-bottom: 1px solid #E5E7EB; padding-bottom: 5px; margin-bottom: 8px;">
+                        <div style="font-weight: 700; font-size: 14px; color: #3E2723; border-bottom: 1px solid #E5E7EB; padding-bottom: 5px; margin-bottom: 8px;">
                             ข้อมูลผู้เรียนรู้ (Student Information)
                         </div>
                         <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
@@ -1125,10 +852,10 @@
                             </tr>
                             <tr>
                                 <td style="width: 50%; padding: 6px 8px 2px 0;">
-                                    <strong>ห้องเรียน :</strong> <span style="border-bottom: 1px dotted #4B5563; padding: 0 6px; font-weight: 600;">${classroom}</span>
+                                    <strong>ห้องเรียน :</strong> <span style="border-bottom: 1px dotted #4B5563; padding: 0 6px; font-weight: 700;">${classroom}</span>
                                 </td>
                                 <td style="width: 50%; padding: 6px 0 2px 8px;">
-                                    <strong>กลุ่ม :</strong> <span style="border-bottom: 1px dotted #4B5563; padding: 0 6px; font-weight: 600;">${group}</span>
+                                    <strong>กลุ่ม :</strong> <span style="border-bottom: 1px dotted #4B5563; padding: 0 6px; font-weight: 700;">${group}</span>
                                 </td>
                             </tr>
                         </table>
@@ -1136,10 +863,10 @@
 
                     <!-- Learning Objectives -->
                     <div class="a4-export-card" style="background: #FFFBEB; border-color: #FCD34D;">
-                        <div style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 13.5px; color: #8B2626; margin-bottom: 4px;">
+                        <div style="font-weight: 700; font-size: 13.5px; color: #8B2626; margin-bottom: 4px;">
                             เป้าหมายการเรียนรู้ : เพื่อให้นักเรียนสามารถ
                         </div>
-                        <ol style="margin: 0; padding-left: 20px; font-size: 12.5px; color: #1F2937; line-height: 1.5;">
+                        <ol style="margin: 0; padding-left: 20px; font-size: 12.5px; color: #1F2937; line-height: 1.55;">
                             <li>อธิบายประวัติ ความเป็นมา ความเชื่อ และการใช้ประโยชน์ของโคมล้านนาได้</li>
                             <li>วิเคราะห์และเชื่อมโยงองค์ประกอบของโคมล้านนากับความรู้ทางคณิตศาสตร์ได้</li>
                             <li>เปรียบเทียบและเชื่อมโยงภูมิปัญญาโคมล้านนากับวัฒนธรรมและภูมิปัญญาท้องถิ่นจังหวัดพิจิตร</li>
@@ -1150,7 +877,7 @@
                     <!-- Mission 1 Header -->
                     <div style="margin: 12px 0 6px 0; padding-bottom: 4px; border-bottom: 1.5px solid #8B2626; page-break-after: avoid; break-after: avoid;">
                         <span class="a4-export-mission-badge">ภารกิจที่ 1</span>
-                        <span style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 14.5px; color: #3E2723;">
+                        <span style="font-weight: 700; font-size: 14.5px; color: #3E2723;">
                             เปิดประตูสู่วิถีล้านนา : เรียนรู้เรื่องราวของโคมล้านนา
                         </span>
                     </div>
@@ -1174,7 +901,7 @@
                     <!-- Mission 2 Header -->
                     <div style="margin: 12px 0 6px 0; padding-bottom: 4px; border-bottom: 1.5px solid #1E3A5F; page-break-after: avoid; break-after: avoid;">
                         <span class="a4-export-mission-badge" style="background: #1E3A5F;">ภารกิจที่ 2</span>
-                        <span style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 14.5px; color: #3E2723;">
+                        <span style="font-weight: 700; font-size: 14.5px; color: #3E2723;">
                             ถอดรหัสคณิตศาสตร์ : ช่างโคมรุ่นเยาว์กับการวางแผนวัสดุ
                         </span>
                     </div>
@@ -1189,7 +916,7 @@
                         </div>
                         <div class="a4-export-img-grid">
                             <div class="a4-export-img-col">
-                                <div style="font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 12.5px; color: #3E2723;">
+                                <div style="font-weight: 700; font-size: 12.5px; color: #3E2723;">
                                     ภาพร่าง 3 มิติ
                                 </div>
                                 <div class="a4-export-img-box">
@@ -1197,7 +924,7 @@
                                 </div>
                             </div>
                             <div class="a4-export-img-col">
-                                <div style="font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 12.5px; color: #3E2723;">
+                                <div style="font-weight: 700; font-size: 12.5px; color: #3E2723;">
                                     รูปร่างคลี่แบบ 2 มิติ
                                 </div>
                                 <div class="a4-export-img-box">
@@ -1226,7 +953,7 @@
                     <!-- Mission 3 Header -->
                     <div style="margin: 12px 0 6px 0; padding-bottom: 4px; border-bottom: 1.5px solid #B45309; page-break-after: avoid; break-after: avoid;">
                         <span class="a4-export-mission-badge" style="background: #B45309;">ภารกิจที่ 3</span>
-                        <span style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 14.5px; color: #3E2723;">
+                        <span style="font-weight: 700; font-size: 14.5px; color: #3E2723;">
                             เชื่อมโยงภูมิปัญญา : จากโคมล้านนาสู่เมืองพิจิตร
                         </span>
                     </div>
@@ -1254,8 +981,8 @@
         }
 
         /**
-         * Directly generate and download an unclipped A4 PDF file to the user's device
-         * using a dedicated 760px off-screen renderer
+         * Directly generate and download an unclipped, properly centered A4 PDF file
+         * using a full-screen visible overlay anchored at top: 0, left: 0 (794px wide)
          */
         async function downloadPDF() {
             if (typeof html2pdf === 'undefined') {
@@ -1269,6 +996,8 @@
 
             const origTopHTML = topBtn ? topBtn.innerHTML : '';
             const origBottomHTML = bottomBtn ? bottomBtn.innerHTML : '';
+            const prevScrollX = window.scrollX;
+            const prevScrollY = window.scrollY;
 
             // Show loading UI on buttons and modal overlay
             if (topBtn) {
@@ -1288,32 +1017,36 @@
             const room = (formState.classroom || '').trim() || 'ห้องเรียน';
             const filename = `ใบกิจกรรมโคมล้านนา_${fName}_${lName}_${room}.pdf`;
 
-            // Create dedicated fixed-width (760px) off-screen export sandbox
-            const sandbox = document.createElement('div');
-            sandbox.id = 'pdfExportSandbox';
-            sandbox.innerHTML = buildCleanA4ExportHTML();
-            document.body.appendChild(sandbox);
+            // Scroll viewport to (0, 0) so html2canvas never inherits horizontal mobile offset
+            window.scrollTo(0, 0);
 
-            const targetSheet = sandbox.firstElementChild;
+            // Create full-screen overlay modal anchored at top: 0, left: 0
+            const exportHost = document.createElement('div');
+            exportHost.id = 'pdfExportOverlayHost';
+            exportHost.innerHTML = buildCleanA4ExportHTML();
+            document.body.appendChild(exportHost);
+            exportHost.scrollTop = 0;
+            exportHost.scrollLeft = 0;
+
+            const targetSheet = exportHost.firstElementChild;
 
             try {
-                // Wait for Google Thai Fonts (Sarabun / Prompt) to finish loading so tone marks align cleanly
-                if (document.fonts && document.fonts.ready) {
-                    await document.fonts.ready;
-                }
+                // Allow layout & images to settle cleanly before capture
                 await new Promise(resolve => setTimeout(resolve, 250));
 
                 const opt = {
-                    margin: [10, 10, 10, 10], // mm margins on A4
+                    margin: 0,
                     filename: filename,
-                    image: { type: 'jpeg', quality: 0.95 },
+                    image: { type: 'jpeg', quality: 0.96 },
                     html2canvas: {
                         scale: 2,
                         useCORS: true,
-                        width: 760,
-                        windowWidth: 760,
                         scrollX: 0,
                         scrollY: 0,
+                        x: 0,
+                        y: 0,
+                        width: 794,
+                        windowWidth: 794,
                         backgroundColor: '#FFFFFF',
                         logging: false
                     },
@@ -1333,10 +1066,12 @@
                 console.error('PDF generation failed:', err);
                 showToast('เกิดข้อผิดพลาดในการสร้าง PDF กรุณาลองใช้ปุ่มพิมพ์เอกสารแทน', 'error');
             } finally {
-                // Cleanly remove temporary off-screen DOM node and restore buttons
-                if (sandbox && sandbox.parentNode) {
-                    sandbox.parentNode.removeChild(sandbox);
+                // Immediately remove overlay and restore user's scroll position & buttons
+                if (exportHost && exportHost.parentNode) {
+                    exportHost.parentNode.removeChild(exportHost);
                 }
+                window.scrollTo(prevScrollX, prevScrollY);
+
                 if (topBtn) {
                     topBtn.disabled = false;
                     topBtn.innerHTML = origTopHTML;
