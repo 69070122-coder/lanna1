@@ -43,9 +43,11 @@
     <style>
         body {
             font-family: 'Noto Sans Thai', 'Sarabun', 'Tahoma', sans-serif;
-            background-color: #FDFBF7;
-            background-image: radial-gradient(#e5dcc8 1px, transparent 1px);
-            background-size: 22px 22px;
+            background-color: #FAF6EE;
+            background-image:
+                url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.14' stroke-width='1'%3E%3Cpolygon points='48,10 56,40 86,48 56,56 48,86 40,56 10,48 40,40'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3Cpath d='M0 0 L12 12 M96 0 L84 12 M0 96 L12 84 M96 96 L84 84'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(#e6dcc7 1px, transparent 1px);
+            background-size: 96px 96px, 24px 24px;
             color: #292524;
         }
         .lanna-border {
@@ -76,12 +78,24 @@
 <body class="min-h-screen flex flex-col justify-between">
 
     <!-- ===================================================================== -->
-    <!-- TOP STICKY NAVIGATION BAR                                             -->
+    <!-- UNIFIED TOP HEADER & NAVIGATION SHELL (SAME SURFACE AS HERO BANNER)   -->
     <!-- ===================================================================== -->
-    <nav class="no-print sticky top-0 z-40 bg-[#0B1528]/95 backdrop-blur-md border-b-2 border-lanna-gold text-white shadow-md">
-        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-                <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2 text-left hover:opacity-90 transition cursor-pointer">
+    <div class="relative overflow-hidden bg-gradient-to-br from-[#0B1528] via-[#1B233D] to-[#4B1A1A] text-white border-b-2 border-lanna-gold shadow-lg">
+        <!-- Subtle Lanna Temple & Pracham Yam SVG Background Pattern -->
+        <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="lannaHeaderTile" width="120" height="120" patternUnits="userSpaceOnUse">
+                    <polygon points="60,12 72,48 108,60 72,72 60,108 48,72 12,60 48,48" stroke="#FDE68A" stroke-width="1.2"/>
+                    <circle cx="60" cy="60" r="10" stroke="#FDE68A" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="1200" height="320" fill="url(#lannaHeaderTile)"/>
+        </svg>
+
+        <!-- Sticky Top Navigation Strip -->
+        <nav class="no-print relative z-20 border-b border-amber-400/25 bg-[#0B1528]/60 backdrop-blur-xs">
+            <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left hover:opacity-90 transition cursor-pointer">
                     <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 text-[#0B1528] flex items-center justify-center font-bold shadow">
                         <i class="fa-solid fa-dharmachakra"></i>
                     </span>
@@ -90,31 +104,222 @@
                         <div class="text-xs sm:text-sm font-bold text-white leading-tight">วิถีล้านนากับการศึกษาเชิงคณิตศาสตร์</div>
                     </div>
                 </button>
-            </div>
 
-            <!-- Station Quick Switch Pills -->
-            <div class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
-                <button type="button" id="nav-home" onclick="navigateTo('home')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap bg-amber-500 text-[#0B1528]">
-                    <i class="fa-solid fa-house mr-1"></i>หน้าหลัก
-                </button>
-                <button type="button" id="nav-station1" onclick="navigateTo('station1')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100">
-                    ฐาน 1 โคมล้านนา
-                </button>
-                <button type="button" id="nav-station2" onclick="navigateTo('station2')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100">
-                    ฐาน 2 ลายล้านนา
-                </button>
-                <button type="button" id="nav-station3" onclick="navigateTo('station3')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100">
-                    ฐาน 3 ลายผ้าซิ่น
-                </button>
-                <button type="button" id="nav-station4" onclick="navigateTo('station4')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100">
-                    ฐาน 4 ปฏิทินล้านนา
-                </button>
-                <button type="button" id="nav-station5" onclick="navigateTo('station5')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100">
-                    ฐาน 5 ตะแหลวล้านนา
-                </button>
+                <!-- Station Quick Switch Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
+                    <button type="button" id="nav-home" onclick="navigateTo('home')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap bg-amber-500 text-[#0B1528]">
+                        <i class="fa-solid fa-house mr-1"></i>หน้าหลัก
+                    </button>
+                    <button type="button" id="nav-station1" onclick="navigateTo('station1')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100">
+                        ฐาน 1 โคมล้านนา
+                    </button>
+                    <button type="button" id="nav-station2" onclick="navigateTo('station2')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100">
+                        ฐาน 2 ลายล้านนา
+                    </button>
+                    <button type="button" id="nav-station3" onclick="navigateTo('station3')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100">
+                        ฐาน 3 ลายผ้าซิ่น
+                    </button>
+                    <button type="button" id="nav-station4" onclick="navigateTo('station4')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100">
+                        ฐาน 4 ปฏิทินล้านนา
+                    </button>
+                    <button type="button" id="nav-station5" onclick="navigateTo('station5')" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100">
+                        ฐาน 5 ตะแหลวล้านนา
+                    </button>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+
+        <!-- UNIFIED HERO BANNER (SEAMLESS WITH TOP BAR, ZERO TEXT OVERLAP) -->
+        <header class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
+                <!-- Left Column: Crisp Typography & Highlighted Active Station Title -->
+                <div class="md:col-span-7 text-left space-y-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-amber-300 text-xs font-bold tracking-widest uppercase">✦ MATH LANNA CAMP ✦</span>
+                        <span id="hero-station-pill" class="px-3 py-0.5 rounded-full bg-amber-400/20 border border-lanna-gold/70 text-amber-200 text-xs font-bold">
+                            ค่ายบูรณาการล้านนากับการศึกษาเชิงคณิตศาสตร์
+                        </span>
+                    </div>
+
+                    <h1 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-white leading-snug">
+                        กิจกรรมการเรียนรู้ “วิถีล้านนากับการศึกษาเชิงคณิตศาสตร์”
+                    </h1>
+
+                    <!-- Prominent Station Highlight Box -->
+                    <div id="hero-station-banner-box" class="rounded-xl bg-gradient-to-r from-amber-500/20 via-amber-400/15 to-transparent border-l-4 border-amber-400 px-3.5 py-2.5">
+                        <div id="hero-station-kicker" class="text-[11px] font-bold text-amber-300 uppercase tracking-wide">
+                            แนวคิดหลักประจำค่าย
+                        </div>
+                        <h2 id="hero-station-title" class="text-base sm:text-xl font-bold text-amber-200 leading-snug mt-0.5">
+                            “ท้องถิ่นล้านนา คุณค่าแห่งวัฒนธรรม และความงดงามทางคณิตศาสตร์”
+                        </h2>
+                    </div>
+
+                    <div class="bg-[#08101E]/60 border border-amber-400/30 rounded-xl p-3 text-xs text-stone-200 leading-relaxed space-y-1">
+                        <p>โดยความร่วมมือของ งานห้องเรียนพิเศษฯ กลุ่มสาระการเรียนรู้คณิตศาสตร์ โรงเรียนพิจิตรพิทยาคม สพม.พิจิตร และ วิทยากรค่าย “สพฐ.สร้างสรรค์ปันสุข” สพป.เชียงใหม่ 2</p>
+                        <p class="text-amber-300 font-semibold">วันที่ 7 ธันวาคม พ.ศ. 2569 ณ ศูนย์วัฒนธรรม มหาวิทยาลัยแม่โจ้ จ.เชียงใหม่</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Dedicated Non-Overlapping Artwork Container -->
+                <div class="md:col-span-5 flex items-center justify-center">
+                    <!-- Home Artwork: Lanna Maiden Wai (ไหว้) with Temple & Lanna Pattern Background -->
+                    <div id="hero-art-home" class="w-full max-w-[300px] rounded-2xl bg-[#0B1528]/70 border border-lanna-gold/60 p-2.5 shadow-inner">
+                        <svg class="w-full h-auto" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Lanna Pattern Backdrop -->
+                            <rect x="4" y="4" width="312" height="212" rx="14" fill="#131E36" stroke="#D4AF37" stroke-width="1.2"/>
+                            <g stroke="#D4AF37" stroke-opacity="0.22" stroke-width="1">
+                                <polygon points="48,22 56,42 76,50 56,58 48,78 40,58 20,50 40,42"/>
+                                <polygon points="272,22 280,42 300,50 280,58 272,78 264,58 244,50 264,42"/>
+                                <circle cx="48" cy="50" r="5"/>
+                                <circle cx="272" cy="50" r="5"/>
+                            </g>
+                            <!-- Lanna Temple & Golden Chedi Silhouette in Background -->
+                            <g transform="translate(215, 28)">
+                                <!-- Temple Multi-Tiered Roof (Wihan Lanna) -->
+                                <path d="M-70,115 L-25,75 L20,115 Z" fill="#7C2D12" stroke="#FDE68A" stroke-width="1.2"/>
+                                <path d="M-62,100 L-25,65 L12,100 Z" fill="#9A3412" stroke="#FDE68A" stroke-width="1.2"/>
+                                <rect x="-54" y="115" width="58" height="36" fill="#451A03" stroke="#D4AF37" stroke-width="1"/>
+                                <!-- Golden Chedi -->
+                                <polygon points="44,8 41,24 47,24" fill="#FEF08A"/>
+                                <polygon points="44,24 31,56 57,56" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1"/>
+                                <rect x="23" y="56" width="42" height="14" rx="2" fill="#B45309" stroke="#FDE68A" stroke-width="1"/>
+                                <rect x="15" y="70" width="58" height="24" rx="2" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1"/>
+                                <rect x="8" y="94" width="72" height="57" rx="3" fill="#92400E" stroke="#FDE68A" stroke-width="1"/>
+                            </g>
+
+                            <!-- Lanna Woman Greeting with Wai (ผู้หญิงล้านนาไหว้) -->
+                            <g transform="translate(115, 34)">
+                                <!-- Traditional Hair Bun (เกล้ามวยผมล้านนา) & Champa Flower -->
+                                <circle cx="0" cy="18" r="15" fill="#1C1917"/>
+                                <circle cx="13" cy="15" r="5.5" fill="#FEF9C3"/>
+                                <circle cx="13" cy="15" r="2" fill="#F59E0B"/>
+                                <path d="M7,20 Q16,28 14,38" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Head & Face -->
+                                <ellipse cx="0" cy="40" rx="18" ry="21" fill="#FDE6D2"/>
+                                <!-- Hairline -->
+                                <path d="M-18,38 C-18,22 18,22 18,38 C13,29 -13,29 -18,38 Z" fill="#1C1917"/>
+                                <!-- Serene Eyes, Eyebrows & Gentle Smile -->
+                                <path d="M-10,36 Q-6,33 -2,36" stroke="#44403C" stroke-width="1.3" stroke-linecap="round"/>
+                                <path d="M2,36 Q6,33 10,36" stroke="#44403C" stroke-width="1.3" stroke-linecap="round"/>
+                                <path d="M-9,41 Q-6,43 -3,41" stroke="#292524" stroke-width="1.4" stroke-linecap="round"/>
+                                <path d="M3,41 Q6,43 9,41" stroke="#292524" stroke-width="1.4" stroke-linecap="round"/>
+                                <path d="M-4,50 Q0,53 4,50" stroke="#B91C1C" stroke-width="1.5" stroke-linecap="round"/>
+                                <!-- Neck -->
+                                <rect x="-6" y="59" width="12" height="12" rx="4" fill="#F5D0B5"/>
+                                <!-- Lanna Blouse (เสื้อปั๊ดล้านนาสีครีมทอง) -->
+                                <path d="M-34,118 C-34,82 -20,69 0,69 C20,69 34,82 34,118 Z" fill="#FEF3C7" stroke="#D4AF37" stroke-width="1.6"/>
+                                <path d="M-14,70 L10,115" stroke="#B45309" stroke-width="2"/>
+                                <!-- Sabai / Pha Biang (สไบเฉียงลายทองแดงล้านนา) -->
+                                <path d="M-24,73 L18,118 L30,118 L-10,70 Z" fill="#8B2626" stroke="#FDE68A" stroke-width="1.2"/>
+                                <!-- Lanna Sinh Skirt (ผ้าซิ่นตีนจก) -->
+                                <rect x="-32" y="118" width="64" height="58" rx="4" fill="#4C0519" stroke="#D4AF37" stroke-width="1.5"/>
+                                <rect x="-32" y="152" width="64" height="24" fill="#1E3A5F" stroke="#FDE68A" stroke-width="1.2"/>
+                                <polygon points="-16,156 -8,164 -16,172 -24,164" fill="#D4AF37"/>
+                                <polygon points="0,156 8,164 0,172 -8,164" fill="#D4AF37"/>
+                                <polygon points="16,156 24,164 16,172 8,164" fill="#D4AF37"/>
+                                <!-- Arms & Hands in Graceful Wai (พนมมือไหว้) -->
+                                <path d="M-30,86 Q-24,106 -5,98" stroke="#FEF3C7" stroke-width="9" stroke-linecap="round"/>
+                                <path d="M30,86 Q24,106 5,98" stroke="#FEF3C7" stroke-width="9" stroke-linecap="round"/>
+                                <path d="M0,74 C5,82 6,94 0,101 C-6,94 -5,82 0,74 Z" fill="#FDE6D2" stroke="#B45309" stroke-width="1.2"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Station 1 Artwork: 3 Lanna Lanterns (Matches Card 1) -->
+                    <div id="hero-art-station1" class="hidden w-full max-w-[300px] rounded-2xl bg-[#0B1528]/70 border border-lanna-gold/60 p-2.5 shadow-inner">
+                        <svg class="w-full h-auto" viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g transform="translate(55, 22)">
+                                <line x1="0" y1="-15" x2="0" y2="5" stroke="#FDE68A" stroke-width="1.5"/>
+                                <polygon points="-16,5 16,5 26,22 26,56 16,74 -16,74 -26,56 -26,22" fill="#D97706" stroke="#FEF3C7" stroke-width="1.6"/>
+                                <line x1="-16" y1="5" x2="-16" y2="74" stroke="#FEF3C7" stroke-width="1"/>
+                                <line x1="16" y1="5" x2="16" y2="74" stroke="#FEF3C7" stroke-width="1"/>
+                                <path d="M-10,74 L-12,102 M0,74 L0,108 M10,74 L12,102" stroke="#FDE68A" stroke-width="1.4"/>
+                            </g>
+                            <g transform="translate(142, 16)">
+                                <line x1="0" y1="-12" x2="0" y2="8" stroke="#FDE68A" stroke-width="1.8"/>
+                                <polygon points="0,8 34,44 0,88 -34,44" fill="#B91C1C" stroke="#FDE68A" stroke-width="2"/>
+                                <polygon points="0,20 20,44 0,76 -20,44" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.2"/>
+                                <path d="M-14,88 L-18,125 M0,88 L0,132 M14,88 L18,125" stroke="#FDE68A" stroke-width="1.6"/>
+                            </g>
+                            <g transform="translate(228, 26)">
+                                <line x1="0" y1="-16" x2="0" y2="4" stroke="#FDE68A" stroke-width="1.5"/>
+                                <rect x="-22" y="4" width="44" height="66" rx="14" fill="#0F766E" stroke="#FDE68A" stroke-width="1.6"/>
+                                <ellipse cx="0" cy="37" rx="12" ry="22" stroke="#FEF3C7" stroke-width="1.2"/>
+                                <path d="M-10,70 L-12,98 M0,70 L0,104 M10,70 L12,98" stroke="#FDE68A" stroke-width="1.4"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Station 2 Artwork: Lai Pracham Yam & Lai Mak 8 (Matches Card 2) -->
+                    <div id="hero-art-station2" class="hidden w-full max-w-[300px] rounded-2xl bg-[#0B1528]/70 border border-lanna-gold/60 p-2.5 shadow-inner">
+                        <svg class="w-full h-auto" viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g transform="translate(82, 92)">
+                                <polygon points="0,-54 14,-16 54,0 14,16 0,54 -14,16 -54,0 -14,-16" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.8"/>
+                                <polygon points="-30,-30 0,-12 30,-30 12,0 30,30 0,12 -30,30 -12,0" fill="#8B2626" stroke="#FDE68A" stroke-width="1.5"/>
+                                <circle cx="0" cy="0" r="10" fill="#FEF3C7"/>
+                            </g>
+                            <g transform="translate(202, 92)">
+                                <circle cx="0" cy="0" r="54" stroke="#FDE68A" stroke-width="1.4" stroke-dasharray="4 3"/>
+                                <polygon points="0,-50 10,-16 35,-35 16,-10 50,0 16,10 35,35 10,16 0,50 -10,16 -35,35 -16,10 -50,0 -16,-10 -35,-35 -10,-16" fill="#0F766E" stroke="#FDE68A" stroke-width="1.8"/>
+                                <circle cx="0" cy="0" r="12" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.5"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Station 3 Artwork: Lanna Sinh & Teen Jok Textile (Matches Card 3) -->
+                    <div id="hero-art-station3" class="hidden w-full max-w-[300px] rounded-2xl bg-[#0B1528]/70 border border-lanna-gold/60 p-2.5 shadow-inner">
+                        <svg class="w-full h-auto" viewBox="0 0 260 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="45" y="18" width="170" height="22" rx="3" fill="#B91C1C" stroke="#FDE68A" stroke-width="1.5"/>
+                            <rect x="45" y="40" width="170" height="68" fill="#7F1D1D" stroke="#FDE68A" stroke-width="1.5"/>
+                            <g fill="#FDE68A" fill-opacity="0.85">
+                                <polygon points="75,56 85,66 75,76 65,66"/>
+                                <polygon points="130,56 140,66 130,76 120,66"/>
+                                <polygon points="185,56 195,66 185,76 175,66"/>
+                                <polygon points="102,80 112,90 102,100 92,90"/>
+                                <polygon points="158,80 168,90 158,100 148,90"/>
+                            </g>
+                            <rect x="45" y="108" width="170" height="54" rx="3" fill="#1E3A5F" stroke="#D4AF37" stroke-width="2"/>
+                            <polygon points="85,116 103,135 85,154 67,135" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.2"/>
+                            <polygon points="130,116 148,135 130,154 112,135" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.2"/>
+                            <polygon points="175,116 193,135 175,154 157,135" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.2"/>
+                        </svg>
+                    </div>
+
+                    <!-- Station 4 Artwork: Lanna Lunar Calendar Wheel (Matches Card 4) -->
+                    <div id="hero-art-station4" class="hidden w-full max-w-[300px] rounded-2xl bg-[#0B1528]/70 border border-lanna-gold/60 p-2.5 shadow-inner">
+                        <svg class="w-full h-auto" viewBox="0 0 260 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="130" cy="92" r="68" stroke="#D4AF37" stroke-width="2" fill="#0F172A" fill-opacity="0.5"/>
+                            <circle cx="130" cy="92" r="52" stroke="#FDE68A" stroke-width="1.2" stroke-dasharray="4 4"/>
+                            <circle cx="130" cy="92" r="32" stroke="#D4AF37" stroke-width="1.5"/>
+                            <g stroke="#FDE68A" stroke-width="1.2">
+                                <line x1="130" y1="24" x2="130" y2="40"/><line x1="130" y1="144" x2="130" y2="160"/>
+                                <line x1="62" y1="92" x2="78" y2="92"/><line x1="182" y1="92" x2="198" y2="92"/>
+                                <line x1="82" y1="44" x2="93" y2="55"/><line x1="167" y1="129" x2="178" y2="140"/>
+                                <line x1="178" y1="44" x2="167" y2="55"/><line x1="93" y1="129" x2="82" y2="140"/>
+                            </g>
+                            <path d="M135 70 C120 72, 114 86, 118 100 C122 112, 134 116, 144 112 C132 110, 126 100, 128 88 C130 78, 136 72, 142 70 Z" fill="#FDE68A"/>
+                        </svg>
+                    </div>
+
+                    <!-- Station 5 Artwork: 7-Layer Bamboo Talaeo (Matches Card 5) -->
+                    <div id="hero-art-station5" class="hidden w-full max-w-[300px] rounded-2xl bg-[#0B1528]/70 border border-lanna-gold/60 p-2.5 shadow-inner">
+                        <svg class="w-full h-auto" viewBox="0 0 260 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g transform="translate(130, 86)">
+                                <polygon points="0,-58 50,29 -50,29" stroke="#FDE68A" stroke-width="7" fill="none"/>
+                                <polygon points="0,58 50,-29 -50,-29" stroke="#D97706" stroke-width="7" fill="none"/>
+                                <polygon points="0,-58 50,29 -50,29" stroke="#FEF3C7" stroke-width="1.5" fill="none"/>
+                                <polygon points="0,58 50,-29 -50,-29" stroke="#FEF3C7" stroke-width="1.5" fill="none"/>
+                                <circle cx="0" cy="0" r="7" fill="#DC2626" stroke="#FDE68A" stroke-width="1.5"/>
+                                <line x1="0" y1="7" x2="0" y2="62" stroke="#EF4444" stroke-width="3"/>
+                                <path d="M-8,86 L0,60 L8,86 Z" fill="#DC2626"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- MAIN WORKSPACE CONTAINER                                              -->
@@ -125,64 +330,11 @@
         <!-- PAGE 0: FRONT PAGE (หน้าหลัก)                                      -->
         <!-- ================================================================= -->
         <section id="view-home" class="space-y-6">
-            <!-- Split Hero Header for Front Page -->
-            <header class="relative rounded-2xl overflow-hidden border-2 border-lanna-gold shadow-xl bg-gradient-to-r from-[#0B1528] via-[#172847] to-[#4A1C1C] text-white">
-                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-4 p-5 sm:p-8">
-                    <div class="md:col-span-7 text-left space-y-2.5">
-                        <div class="text-amber-300 text-xs font-bold tracking-widest uppercase">✦ MATH LANNA CAMP ✦</div>
-                        <div class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-lanna-gold/60 text-amber-200 text-xs font-semibold">
-                            ค่ายบูรณาการล้านนากับการศึกษาเชิงคณิตศาสตร์
-                        </div>
-                        <h1 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
-                            กิจกรรมการเรียนรู้ “วิถีล้านนากับการศึกษาเชิงคณิตศาสตร์”
-                        </h1>
-                        <p class="text-amber-300 text-sm sm:text-base font-medium">
-                            “ท้องถิ่นล้านนา คุณค่าแห่งวัฒนธรรม และความงดงามทางคณิตศาสตร์”
-                        </p>
-                        <div class="bg-black/30 border-l-4 border-lanna-gold rounded-r-xl p-3 text-xs text-stone-200 leading-relaxed space-y-1">
-                            <p>โดยความร่วมมือของ งานห้องเรียนพิเศษฯ กลุ่มสาระการเรียนรู้คณิตศาสตร์ โรงเรียนพิจิตรพิทยาคม สพม.พิจิตร และ วิทยากรค่าย “สพฐ.สร้างสรรค์ปันสุข” สพป.เชียงใหม่ 2</p>
-                            <p class="text-amber-300 font-semibold">วันที่ 7 ธันวาคม พ.ศ. 2569 ณ ศูนย์วัฒนธรรม มหาวิทยาลัยแม่โจ้ จ.เชียงใหม่</p>
-                        </div>
-                    </div>
-                    <div class="md:col-span-5 flex items-center justify-center">
-                        <!-- Custom Lanna Chedi, Yi Peng Lanterns & Pracham Yam SVG -->
-                        <svg class="w-full max-w-[290px] h-auto drop-shadow-lg" viewBox="0 0 300 195" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Radiant Aura -->
-                            <circle cx="195" cy="100" r="78" fill="#D4AF37" fill-opacity="0.14"/>
-                            <!-- Lanna Golden Chedi -->
-                            <g transform="translate(195, 22)">
-                                <polygon points="0,0 -4,18 4,18" fill="#FDE68A"/>
-                                <polygon points="0,18 -16,52 16,52" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1"/>
-                                <rect x="-24" y="52" width="48" height="14" rx="2" fill="#B45309" stroke="#FDE68A" stroke-width="1"/>
-                                <rect x="-34" y="66" width="68" height="22" rx="3" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.2"/>
-                                <rect x="-44" y="88" width="88" height="28" rx="3" fill="#92400E" stroke="#FDE68A" stroke-width="1.2"/>
-                                <rect x="-54" y="116" width="108" height="26" rx="4" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.2"/>
-                            </g>
-                            <!-- Floating Yi Peng Lanterns -->
-                            <g transform="translate(65, 38)">
-                                <line x1="0" y1="-16" x2="0" y2="0" stroke="#FDE68A" stroke-width="1.5"/>
-                                <polygon points="0,0 18,14 14,44 -14,44 -18,14" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5"/>
-                                <ellipse cx="0" cy="24" rx="7" ry="12" fill="#FEF3C7" fill-opacity="0.7"/>
-                            </g>
-                            <g transform="translate(115, 22)">
-                                <line x1="0" y1="-12" x2="0" y2="0" stroke="#FDE68A" stroke-width="1.2"/>
-                                <polygon points="0,0 13,10 10,32 -10,32 -13,10" fill="#DC2626" stroke="#FDE68A" stroke-width="1.2"/>
-                            </g>
-                            <!-- Lai Pracham Yam Medallion -->
-                            <g transform="translate(75, 132)">
-                                <polygon points="0,-42 11,-12 42,0 11,12 0,42 -11,12 -42,0 -11,-12" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.5"/>
-                                <circle cx="0" cy="0" r="9" fill="#8B2626" stroke="#FEF3C7" stroke-width="1.2"/>
-                            </g>
-                        </svg>
-                    </div>
-                </div>
-            </header>
-
             <!-- Student Profile Card (Synced across all 5 stations) -->
             <div class="bg-lanna-paper lanna-border rounded-2xl p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2.5">
                     <h2 class="font-bold text-lanna-wood text-base sm:text-lg flex items-center gap-2">
-                        <i class="fa-solid fa-id-card text-lanna-red"></i> ข้อมูลผู้เรียน 
+                        <i class="fa-solid fa-id-card text-lanna-red"></i> ข้อมูลผู้เรียน (เชื่อมโยงอัตโนมัติทุกฐานกิจกรรม)
                     </h2>
                     <span class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full font-semibold">
                         <i class="fa-solid fa-cloud-arrow-up mr-1"></i>บันทึกข้อมูลอัตโนมัติ
@@ -226,7 +378,7 @@
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
                     <h2 class="font-bold text-lanna-wood text-lg sm:text-xl flex items-center gap-2">
-                        <i class="fa-solid fa-compass text-lanna-amber"></i> เลือกฐานกิจกรรมการเรียนรู้ 
+                        <i class="fa-solid fa-compass text-lanna-amber"></i> เลือกฐานกิจกรรมการเรียนรู้ (ทั้งหมด 5 ฐาน)
                     </h2>
                     <span class="text-xs text-stone-500">คลิกที่การ์ดเพื่อเข้าทำใบกิจกรรม</span>
                 </div>
@@ -239,8 +391,13 @@
                                 <span class="px-3 py-1 rounded-full bg-amber-100 text-lanna-amber font-bold text-xs">ฐานที่ 1</span>
                                 <span id="badge-station1" class="text-[11px] font-semibold text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-full">พร้อมทำกิจกรรม</span>
                             </div>
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-red-700 text-white flex items-center justify-center text-xl shadow">
-                                <i class="fa-solid fa-fire-flame-curved"></i>
+                            <!-- Matching Station 1 Emblem -->
+                            <div class="w-full h-24 rounded-xl bg-gradient-to-br from-[#0B1528] to-[#4A1C1C] border border-amber-300/60 flex items-center justify-center p-2">
+                                <svg class="h-20 w-auto" viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g transform="translate(55, 22)"><polygon points="-16,5 16,5 26,22 26,56 16,74 -16,74 -26,56 -26,22" fill="#D97706" stroke="#FEF3C7" stroke-width="2"/></g>
+                                    <g transform="translate(142, 16)"><polygon points="0,8 34,44 0,88 -34,44" fill="#B91C1C" stroke="#FDE68A" stroke-width="2.2"/><polygon points="0,20 20,44 0,76 -20,44" fill="#F59E0B"/></g>
+                                    <g transform="translate(228, 26)"><rect x="-22" y="4" width="44" height="66" rx="14" fill="#0F766E" stroke="#FDE68A" stroke-width="2"/></g>
+                                </svg>
                             </div>
                             <h3 class="font-bold text-lanna-wood text-base group-hover:text-lanna-red transition">
                                 ฐาน โคมล้านนา รูปทรงเรขาคณิตที่สะท้อนความเชื่อแบบล้านนา
@@ -262,8 +419,12 @@
                                 <span class="px-3 py-1 rounded-full bg-red-100 text-lanna-red font-bold text-xs">ฐานที่ 2</span>
                                 <span id="badge-station2" class="text-[11px] font-semibold text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-full">พร้อมทำกิจกรรม</span>
                             </div>
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-700 to-amber-600 text-white flex items-center justify-center text-xl shadow">
-                                <i class="fa-solid fa-dharmachakra"></i>
+                            <!-- Matching Station 2 Emblem -->
+                            <div class="w-full h-24 rounded-xl bg-gradient-to-br from-[#0B1528] to-[#591C1C] border border-amber-300/60 flex items-center justify-center p-2">
+                                <svg class="h-20 w-auto" viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g transform="translate(82, 92)"><polygon points="0,-54 14,-16 54,0 14,16 0,54 -14,16 -54,0 -14,-16" fill="#D4AF37" stroke="#FEF3C7" stroke-width="2"/><polygon points="-30,-30 0,-12 30,-30 12,0 30,30 0,12 -30,30 -12,0" fill="#8B2626"/></g>
+                                    <g transform="translate(202, 92)"><polygon points="0,-50 10,-16 35,-35 16,-10 50,0 16,10 35,35 10,16 0,50 -10,16 -35,35 -16,10 -50,0 -16,-10 -35,-35 -10,-16" fill="#0F766E" stroke="#FDE68A" stroke-width="2"/><circle cx="0" cy="0" r="12" fill="#D4AF37"/></g>
+                                </svg>
                             </div>
                             <h3 class="font-bold text-lanna-wood text-base group-hover:text-lanna-red transition">
                                 ใบงานกิจกรรม : ลายล้านนา (ลายประจำยาม & ลายมรรค 8)
@@ -285,8 +446,16 @@
                                 <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">ฐานที่ 3</span>
                                 <span id="badge-station3" class="text-[11px] font-semibold text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-full">พร้อมทำกิจกรรม</span>
                             </div>
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-800 to-amber-700 text-white flex items-center justify-center text-xl shadow">
-                                <i class="fa-solid fa-shirt"></i>
+                            <!-- Matching Station 3 Emblem -->
+                            <div class="w-full h-24 rounded-xl bg-gradient-to-br from-[#0B1528] to-[#5E2129] border border-amber-300/60 flex items-center justify-center p-2">
+                                <svg class="h-20 w-auto" viewBox="0 0 260 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="45" y="18" width="170" height="22" rx="3" fill="#B91C1C" stroke="#FDE68A" stroke-width="1.8"/>
+                                    <rect x="45" y="40" width="170" height="68" fill="#7F1D1D" stroke="#FDE68A" stroke-width="1.8"/>
+                                    <rect x="45" y="108" width="170" height="54" rx="3" fill="#1E3A5F" stroke="#D4AF37" stroke-width="2.2"/>
+                                    <polygon points="85,116 103,135 85,154 67,135" fill="#D4AF37"/>
+                                    <polygon points="130,116 148,135 130,154 112,135" fill="#D4AF37"/>
+                                    <polygon points="175,116 193,135 175,154 157,135" fill="#D4AF37"/>
+                                </svg>
                             </div>
                             <h3 class="font-bold text-lanna-wood text-base group-hover:text-lanna-red transition">
                                 ฐาน ลายผ้าและการแต่งกายแบบล้านนา
@@ -308,14 +477,19 @@
                                 <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold text-xs">ฐานที่ 4</span>
                                 <span id="badge-station4" class="text-[11px] font-semibold text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-full">พร้อมทำกิจกรรม</span>
                             </div>
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-800 to-amber-600 text-white flex items-center justify-center text-xl shadow">
-                                <i class="fa-solid fa-calendar-days"></i>
+                            <!-- Matching Station 4 Emblem -->
+                            <div class="w-full h-24 rounded-xl bg-gradient-to-br from-[#0B1528] to-[#1E2952] border border-amber-300/60 flex items-center justify-center p-2">
+                                <svg class="h-20 w-auto" viewBox="0 0 260 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="130" cy="92" r="68" stroke="#D4AF37" stroke-width="2.5"/>
+                                    <circle cx="130" cy="92" r="44" stroke="#FDE68A" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                    <path d="M135 70 C120 72, 114 86, 118 100 C122 112, 134 116, 144 112 C132 110, 126 100, 128 88 C130 78, 136 72, 142 70 Z" fill="#FDE68A"/>
+                                </svg>
                             </div>
                             <h3 class="font-bold text-lanna-wood text-base group-hover:text-lanna-red transition">
                                 ฐาน ปฏิทินล้านนา
                             </h3>
                             <p class="text-xs text-stone-600 leading-relaxed">
-                                ค้นคว้าหมวดหมู่ใบความรู้โหราปักข์ล้านนา (วันติถีทั้ง 5, วันเก้ากอง, ฤกษ์ 9 ตัว, ฟ้าตีแฉ่งเสส, วันปรัสสทา) และหาฤกษ์มงคล 4 กิจกรรม
+                                ค้นคว้าหมวดหมู่ใบความรู้โหราปักข์ล้านนา (วันดิถีทั้ง 5, วันเก้ากอง, ฤกษ์ 9 ตัว, ฟ้าตีแฉ่งเสส, วันปรัสสทา) และหาฤกษ์มงคล 4 กิจกรรม
                             </p>
                         </div>
                         <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-lanna-red">
@@ -331,9 +505,17 @@
                                 <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 font-bold text-xs">ฐานที่ 5</span>
                                 <span id="badge-station5" class="text-[11px] font-semibold text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-full">พร้อมทำกิจกรรม</span>
                             </div>
-                            <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-700 to-amber-600 text-white flex items-center justify-center text-xl shadow shrink-0">
-                                    <i class="fa-solid fa-star-of-david"></i>
+                            <div class="flex flex-col sm:flex-row items-center gap-4">
+                                <!-- Matching Station 5 Emblem -->
+                                <div class="w-full sm:w-44 h-24 rounded-xl bg-gradient-to-br from-[#0B1528] to-[#13322E] border border-amber-300/60 flex items-center justify-center p-2 shrink-0">
+                                    <svg class="h-20 w-auto" viewBox="0 0 260 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <g transform="translate(130, 86)">
+                                            <polygon points="0,-58 50,29 -50,29" stroke="#FDE68A" stroke-width="7" fill="none"/>
+                                            <polygon points="0,58 50,-29 -50,-29" stroke="#D97706" stroke-width="7" fill="none"/>
+                                            <circle cx="0" cy="0" r="7" fill="#DC2626"/>
+                                            <line x1="0" y1="7" x2="0" y2="62" stroke="#EF4444" stroke-width="3"/>
+                                        </g>
+                                    </svg>
                                 </div>
                                 <div class="space-y-1.5">
                                     <h3 class="font-bold text-lanna-wood text-base group-hover:text-lanna-red transition">
@@ -380,55 +562,6 @@
         <!-- PAGE 1: STATION 1 - โคมล้านนา                                     -->
         <!-- ================================================================= -->
         <section id="view-station1" class="hidden space-y-5">
-            <!-- Split Hero Header Tailored to Station 1: Lanna Lanterns -->
-            <header class="relative rounded-2xl overflow-hidden border-2 border-lanna-gold shadow-lg bg-gradient-to-r from-[#0B1528] via-[#28162C] to-[#591C1C] text-white">
-                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-4 p-5 sm:p-7">
-                    <div class="md:col-span-7 text-left space-y-2">
-                        <div class="text-amber-300 text-xs font-bold tracking-wider uppercase">✦ MATH LANNA CAMP • ฐานที่ 1 ✦</div>
-                        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400/15 border border-lanna-gold/60 text-amber-200 text-xs font-semibold">
-                            ค่ายบูรณาการล้านนากับการศึกษาเชิงคณิตศาสตร์
-                        </div>
-                        <h1 class="text-xl sm:text-2xl font-bold text-white leading-snug">
-                            กิจกรรมการเรียนรู้ “วิถีล้านนากับการศึกษาเชิงคณิตศาสตร์”
-                        </h1>
-                        <h2 class="text-lg sm:text-xl font-bold text-amber-300">
-                            ฐาน โคมล้านนา รูปทรงเรขาคณิตที่สะท้อนความเชื่อแบบล้านนา
-                        </h2>
-                        <div class="bg-black/30 border-l-4 border-lanna-gold rounded-r-xl p-2.5 text-xs text-stone-200 leading-relaxed space-y-0.5">
-                            <p>โดยความร่วมมือของ งานห้องเรียนพิเศษฯ กลุ่มสาระการเรียนรู้คณิตศาสตร์ โรงเรียนพิจิตรพิทยาคม สพม.พิจิตร และ วิทยากรค่าย “สพฐ.สร้างสรรค์ปันสุข” สพป.เชียงใหม่ 2</p>
-                            <p class="text-amber-300 font-semibold">วันที่ 7 ธันวาคม พ.ศ. 2569 ณ ศูนย์วัฒนธรรม มหาวิทยาลัยแม่โจ้ จ.เชียงใหม่</p>
-                        </div>
-                    </div>
-                    <div class="md:col-span-5 flex items-center justify-center">
-                        <!-- Custom 3 Lanna Lanterns Illustration (Khom Ngiao, Khom Hua Chai, Khom Tai) -->
-                        <svg class="w-full max-w-[280px] h-auto drop-shadow-md" viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Left: Khom Ngiao (Octagonal) -->
-                            <g transform="translate(55, 22)">
-                                <line x1="0" y1="-15" x2="0" y2="5" stroke="#FDE68A" stroke-width="1.5"/>
-                                <polygon points="-16,5 16,5 26,22 26,56 16,74 -16,74 -26,56 -26,22" fill="#D97706" stroke="#FEF3C7" stroke-width="1.6"/>
-                                <line x1="-16" y1="5" x2="-16" y2="74" stroke="#FEF3C7" stroke-width="1"/>
-                                <line x1="16" y1="5" x2="16" y2="74" stroke="#FEF3C7" stroke-width="1"/>
-                                <path d="M-10,74 L-12,102 M0,74 L0,108 M10,74 L12,102" stroke="#FDE68A" stroke-width="1.4"/>
-                            </g>
-                            <!-- Center: Khom Hua Chai / Khom Mantap (Diamond Star) -->
-                            <g transform="translate(142, 16)">
-                                <line x1="0" y1="-12" x2="0" y2="8" stroke="#FDE68A" stroke-width="1.8"/>
-                                <polygon points="0,8 34,44 0,88 -34,44" fill="#B91C1C" stroke="#FDE68A" stroke-width="2"/>
-                                <polygon points="0,20 20,44 0,76 -20,44" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.2"/>
-                                <path d="M-14,88 L-18,125 M0,88 L0,132 M14,88 L18,125" stroke="#FDE68A" stroke-width="1.6"/>
-                            </g>
-                            <!-- Right: Khom Tai (Cylindrical) -->
-                            <g transform="translate(228, 26)">
-                                <line x1="0" y1="-16" x2="0" y2="4" stroke="#FDE68A" stroke-width="1.5"/>
-                                <rect x="-22" y="4" width="44" height="66" rx="14" fill="#0F766E" stroke="#FDE68A" stroke-width="1.6"/>
-                                <ellipse cx="0" cy="37" rx="12" ry="22" stroke="#FEF3C7" stroke-width="1.2"/>
-                                <path d="M-10,70 L-12,98 M0,70 L0,104 M10,70 L12,98" stroke="#FDE68A" stroke-width="1.4"/>
-                            </g>
-                        </svg>
-                    </div>
-                </div>
-            </header>
-
             <!-- Concise Lanna Lantern Knowledge Summary -->
             <div class="bg-lanna-paper lanna-border rounded-2xl p-5 space-y-3">
                 <h3 class="font-bold text-lanna-wood text-base border-b border-amber-200 pb-2 flex items-center gap-2">
@@ -463,14 +596,31 @@
                         <textarea id="s1_q1" rows="3" placeholder="ระบุชื่อโคมและโอกาสใช้งาน..." class="lanna-input w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
                     <div>
-                        <label class="block text-xs sm:text-sm font-bold text-stone-800 mb-1">2. รูปทรงเรขาคณิต 3 มิติ และรูปเรขาคณิต 2 มิติที่เป็นส่วนประกอบของโคม</label>
-                        <textarea id="s1_q2" rows="3" placeholder="ระบุรูปทรง 3 มิติ เช่น ปริซึม พีระมิด และหน้าตัด 2 มิติ..." class="lanna-input w-full p-3 rounded-xl text-sm"></textarea>
+                        <label class="block text-xs sm:text-sm font-bold text-stone-800 mb-1">2. การสร้างโคมรูปดาว 1 โคม ต้องใช้ผ้า รูปแบบใดบ้าง และอย่างละเท่าใด</label>
+                        <textarea id="s1_q2" rows="3" placeholder="ระบุรูปทรงเรขาคณิตของชิ้นผ้าและจำนวนชิ้นอย่างละเท่าใด..." class="lanna-input w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
-                    <div>
-                        <label class="block text-xs sm:text-sm font-bold text-stone-800 mb-1">3. จำนวนแกนสมมาตร และการแปลงทางเรขาคณิต (การสะท้อน / การหมุน / การเลื่อนขนาน) ที่พบ</label>
-                        <textarea id="s1_q3" rows="3" placeholder="อธิบายแกนสมมาตรและมุมการหมุน..." class="lanna-input w-full p-3 rounded-xl text-sm"></textarea>
+                    <div class="md:col-span-2 bg-white border border-amber-300 rounded-xl p-4 space-y-3">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-stone-800 mb-1">3. ถ้า นักเรียนมีผ้าดิบขนาด 50 × 50 ตารางเซนติเมตร นักเรียนสามารถตัดผ้าเพื่อทำโคมรูปดาวได้หรือไม่ ถ้าได้สามารถสร้างได้สูงสุดกี่โคม (ให้นักเรียนวาดแบบจำลองในกระดาษ และแนบรูปจำลองว่าตัดผ้า)</label>
+                            <textarea id="s1_q3" rows="3" placeholder="แสดงวิธีคิด ระบุว่าสร้างได้หรือไม่ และสร้างได้สูงสุดกี่โคม..." class="lanna-input w-full p-3 rounded-xl text-sm"></textarea>
+                        </div>
+                        <div class="border-2 border-dashed border-amber-400 rounded-xl p-3.5 bg-amber-50/40 text-center space-y-2">
+                            <span class="text-xs sm:text-sm font-bold text-lanna-wood block">แนบรูปภาพแบบจำลองการตัดผ้าบนผ้าดิบขนาด 50 × 50 ตารางเซนติเมตร</span>
+                            <div class="flex flex-wrap items-center justify-center gap-2">
+                                <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer transition">
+                                    <i class="fa-solid fa-camera"></i> แนบรูปแบบจำลองการตัดผ้า
+                                    <input id="input_s1_img_fabric" type="file" accept="image/*" onchange="handleImageUpload(event, 's1_img_fabric')" class="hidden">
+                                </label>
+                                <button type="button" id="remove_s1_img_fabric" onclick="removeUploadedImage('s1_img_fabric')" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-lanna-red text-xs font-bold cursor-pointer transition">
+                                    <i class="fa-solid fa-trash-can"></i> ลบรูปภาพ
+                                </button>
+                            </div>
+                            <div id="preview_s1_img_fabric" class="min-h-[140px] flex items-center justify-center bg-white rounded-xl overflow-hidden border border-stone-200 p-2">
+                                <span class="text-xs text-stone-400">ยังไม่ได้แนบรูปแบบจำลองการตัดผ้า</span>
+                            </div>
+                        </div>
                     </div>
-                    <div>
+                    <div class="md:col-span-2">
                         <label class="block text-xs sm:text-sm font-bold text-stone-800 mb-1">4. การวัดขนาดโครงสร้างโคม (ความกว้าง ความสูง และมุมระหว่างซี่ไม้ไผ่)</label>
                         <textarea id="s1_q4" rows="3" placeholder="บันทึกค่าที่วัดได้พร้อมหน่วย..." class="lanna-input w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
@@ -539,44 +689,6 @@
         <!-- PAGE 2: STATION 2 - ลายล้านนา                                     -->
         <!-- ================================================================= -->
         <section id="view-station2" class="hidden space-y-5">
-            <!-- Split Hero Header Tailored to Station 2: Lai Pracham Yam & Lai Mak 8 -->
-            <header class="relative rounded-2xl overflow-hidden border-2 border-lanna-gold shadow-lg bg-gradient-to-r from-[#0B1528] via-[#2B171D] to-[#6B1D1D] text-white">
-                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-4 p-5 sm:p-7">
-                    <div class="md:col-span-7 text-left space-y-2">
-                        <div class="text-amber-300 text-xs font-bold tracking-wider uppercase">✦ MATH LANNA CAMP • ฐานที่ 2 ✦</div>
-                        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400/15 border border-lanna-gold/60 text-amber-200 text-xs font-semibold">
-                            ค่ายบูรณาการล้านนากับการศึกษาเชิงคณิตศาสตร์
-                        </div>
-                        <h1 class="text-xl sm:text-2xl font-bold text-white leading-snug">
-                            กิจกรรมการเรียนรู้ “วิถีล้านนากับการศึกษาเชิงคณิตศาสตร์”
-                        </h1>
-                        <h2 class="text-lg sm:text-xl font-bold text-amber-300">
-                            ใบงานกิจกรรม : ลายล้านนา
-                        </h2>
-                        <div class="bg-black/30 border-l-4 border-lanna-gold rounded-r-xl p-2.5 text-xs text-stone-200 leading-relaxed space-y-0.5">
-                            <p>โดยความร่วมมือของ งานห้องเรียนพิเศษฯ กลุ่มสาระการเรียนรู้คณิตศาสตร์ โรงเรียนพิจิตรพิทยาคม สพม.พิจิตร และ วิทยากรค่าย “สพฐ.สร้างสรรค์ปันสุข” สพป.เชียงใหม่ 2</p>
-                            <p class="text-amber-300 font-semibold">วันที่ 7 ธันวาคม พ.ศ. 2569 ณ ศูนย์วัฒนธรรม มหาวิทยาลัยแม่โจ้ จ.เชียงใหม่</p>
-                        </div>
-                    </div>
-                    <div class="md:col-span-5 flex items-center justify-center">
-                        <svg class="w-full max-w-[270px] h-auto drop-shadow-md" viewBox="0 0 280 175" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Left: Lai Pracham Yam (4-fold symmetry) -->
-                            <g transform="translate(82, 88)">
-                                <polygon points="0,-54 14,-16 54,0 14,16 0,54 -14,16 -54,0 -14,-16" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.8"/>
-                                <polygon points="-30,-30 0,-12 30,-30 12,0 30,30 0,12 -30,30 -12,0" fill="#8B2626" stroke="#FDE68A" stroke-width="1.5"/>
-                                <circle cx="0" cy="0" r="10" fill="#FEF3C7"/>
-                            </g>
-                            <!-- Right: Lai Mak 8 (8-fold symmetry) -->
-                            <g transform="translate(202, 88)">
-                                <circle cx="0" cy="0" r="54" stroke="#FDE68A" stroke-width="1.4" stroke-dasharray="4 3"/>
-                                <polygon points="0,-50 10,-16 35,-35 16,-10 50,0 16,10 35,35 10,16 0,50 -10,16 -35,35 -16,10 -50,0 -16,-10 -35,-35 -10,-16" fill="#0F766E" stroke="#FDE68A" stroke-width="1.8"/>
-                                <circle cx="0" cy="0" r="12" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.5"/>
-                            </g>
-                        </svg>
-                    </div>
-                </div>
-            </header>
-
             <!-- Part 1: Formal Thai Saraban Formatting & Consistent Arabic Numerals -->
             <div class="bg-lanna-paper lanna-border rounded-2xl p-5 space-y-4">
                 <div class="border-b border-amber-200 pb-2.5 space-y-1">
@@ -774,306 +886,28 @@
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- ================================================================= -->
-        <!-- PAGE 3: STATION 3 - ลายผ้าและการแต่งกายแบบล้านนา                  -->
-        <!-- ================================================================= -->
-        <section id="view-station3" class="hidden space-y-5">
-            <!-- Split Hero Header Tailored to Station 3: Lanna Sinh & Teen Jok Textile -->
-            <header class="relative rounded-2xl overflow-hidden border-2 border-lanna-gold shadow-lg bg-gradient-to-r from-[#0B1528] via-[#3A161D] to-[#5E2129] text-white">
-                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-4 p-5 sm:p-7">
-                    <div class="md:col-span-7 text-left space-y-2">
-                        <div class="text-amber-300 text-xs font-bold tracking-wider uppercase">✦ MATH LANNA CAMP • ฐานที่ 3 ✦</div>
-                        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400/15 border border-lanna-gold/60 text-amber-200 text-xs font-semibold">
-                            ค่ายบูรณาการล้านนากับการศึกษาเชิงคณิตศาสตร์
-                        </div>
-                        <h1 class="text-xl sm:text-2xl font-bold text-white leading-snug">
-                            กิจกรรมการเรียนรู้ “วิถีล้านนากับการศึกษาเชิงคณิตศาสตร์”
-                        </h1>
-                        <h2 class="text-lg sm:text-xl font-bold text-amber-300">
-                            ฐาน ลายผ้าและการแต่งกายแบบล้านนา
-                        </h2>
-                        <div class="bg-black/30 border-l-4 border-lanna-gold rounded-r-xl p-2.5 text-xs text-stone-200 leading-relaxed space-y-0.5">
-                            <p>โดยความร่วมมือของ งานห้องเรียนพิเศษฯ กลุ่มสาระการเรียนรู้คณิตศาสตร์ โรงเรียนพิจิตรพิทยาคม สพม.พิจิตร และ วิทยากรค่าย “สพฐ.สร้างสรรค์ปันสุข” สพป.เชียงใหม่ 2</p>
-                            <p class="text-amber-300 font-semibold">วันที่ 7 ธันวาคม พ.ศ. 2569 ณ ศูนย์วัฒนธรรม มหาวิทยาลัยแม่โจ้ จ.เชียงใหม่</p>
-                        </div>
-                    </div>
-                    <div class="md:col-span-5 flex items-center justify-center">
-                        <svg class="w-full max-w-[260px] h-auto drop-shadow-md" viewBox="0 0 260 175" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Hua Sinh -->
-                            <rect x="45" y="14" width="170" height="22" rx="3" fill="#B91C1C" stroke="#FDE68A" stroke-width="1.5"/>
-                            <!-- Tua Sinh -->
-                            <rect x="45" y="36" width="170" height="68" fill="#7F1D1D" stroke="#FDE68A" stroke-width="1.5"/>
-                            <g fill="#FDE68A" fill-opacity="0.85">
-                                <polygon points="75,52 85,62 75,72 65,62"/>
-                                <polygon points="130,52 140,62 130,72 120,62"/>
-                                <polygon points="185,52 195,62 185,72 175,62"/>
-                                <polygon points="102,76 112,86 102,96 92,86"/>
-                                <polygon points="158,76 168,86 158,96 148,86"/>
-                            </g>
-                            <!-- Teen Sinh & Teen Jok -->
-                            <rect x="45" y="104" width="170" height="54" rx="3" fill="#1E3A5F" stroke="#D4AF37" stroke-width="2"/>
-                            <polygon points="85,112 103,131 85,150 67,131" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.2"/>
-                            <polygon points="130,112 148,131 130,150 112,131" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.2"/>
-                            <polygon points="175,112 193,131 175,150 157,131" fill="#D4AF37" stroke="#FEF3C7" stroke-width="1.2"/>
-                        </svg>
-                    </div>
-                </div>
-            </header>
-
-            <!-- Mission 1: 3 Fabric Motifs -->
+            <!-- Part 5: Wisdom Connection (From Lanna Patterns to Phichit) -->
             <div class="bg-lanna-paper lanna-border rounded-2xl p-5 space-y-4">
-                <div class="border-b border-amber-200 pb-2">
-                    <h3 class="font-bold text-lanna-wood text-base">ภารกิจที่ 1 : ถอดรหัส “1 หน่วยลายล้านนา”</h3>
-                    <p class="text-xs sm:text-sm text-stone-700 mt-1"><strong class="text-lanna-red">คำสั่ง :</strong> พิจารณาลายผ้าที่กำหนดให้ 3 แบบ ให้นักเรียนแต่ละกลุ่มค้นหา “1 หน่วยลายต้นแบบ” โดยการใช้ไม้บรรทัดตัว L และวิเคราะห์ว่า มีลวดลายไหนเป็นลายซ้ำ (หลัก) ลายซ้ำ (รอง) หรือไม่มีลายซ้ำเลย</p>
+                <div class="border-b border-amber-200 pb-2.5">
+                    <h3 class="font-bold text-lanna-wood text-base">ตอนที่ 5 : เชื่อมโยงภูมิปัญญา : จากลายล้านนาสู่เมืองพิจิตร</h3>
+                    <p class="text-xs sm:text-sm text-stone-700 mt-1">
+                        <strong class="font-bold text-lanna-red">คำชี้แจง :</strong> ให้นักเรียนเชื่อมโยงความรู้เรื่องลวดลายเรขาคณิตและความสมมาตรของลายล้านนา สู่บริบทวัฒนธรรมและภูมิปัญญาในท้องถิ่นจังหวัดพิจิตร
+                    </p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="fabricPatternsContainer">
-                    <!-- Pattern 1 -->
-                    <div class="bg-white border border-amber-300 rounded-xl p-4 space-y-2.5 text-xs">
-                        <div class="font-bold text-lanna-red text-sm border-b border-amber-100 pb-1">ตรวจสอบลายผ้า “1 หน่วยลายต้นแบบ” แบบที่ 1</div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">ชื่อผ้า / ลาย :</label>
-                            <input type="text" id="s3_f1_name" placeholder="ระบุชื่อผ้า/ลาย" class="lanna-input w-full p-2 rounded-lg">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">“1 หน่วยลายต้นแบบ” มีรูปทรง :</label>
-                            <input type="text" id="s3_f1_shape" placeholder="เช่น สี่เหลี่ยมขนมเปียกปูน..." class="lanna-input w-full p-2 rounded-lg">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">ลักษณะการใช้สี (เฉพาะบน 1 หน่วยลายต้นแบบ) :</label>
-                            <div class="flex items-center gap-2">
-                                <select id="s3_f1_colorType" class="lanna-input p-2 rounded-lg">
-                                    <option value="สีเดียว">สีเดียว</option>
-                                    <option value="สีสลับ">สีสลับ</option>
-                                </select>
-                                <input type="text" id="s3_f1_colorCount" placeholder="จำนวน ... สี" class="lanna-input w-full p-2 rounded-lg">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">ต่อซ้ำลายโดยวิธี :</label>
-                            <select id="s3_f1_transform" class="lanna-input w-full p-2 rounded-lg">
-                                <option value="เลื่อนขนาน">เลื่อนขนาน</option>
-                                <option value="สะท้อน">สะท้อน</option>
-                                <option value="หมุน">หมุน</option>
-                                <option value="ย่อ / ขยาย">ย่อ / ขยาย</option>
-                                <option value="ไม่มีการทำซ้ำ">ไม่มีการทำซ้ำ</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">เหตุผล / ลักษณะการเกิดลวดลาย :</label>
-                            <textarea id="s3_f1_reason" rows="2" placeholder="อธิบายเหตุผล..." class="lanna-input w-full p-2 rounded-lg"></textarea>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="font-bold text-stone-700 block mb-0.5">ระยะแนวนอน (ซม.) :</label>
-                                <input type="text" id="s3_f1_w" placeholder="ซม." class="lanna-input w-full p-2 rounded-lg">
-                            </div>
-                            <div>
-                                <label class="font-bold text-stone-700 block mb-0.5">ระยะแนวตั้ง (ซม.) :</label>
-                                <input type="text" id="s3_f1_h" placeholder="ซม." class="lanna-input w-full p-2 rounded-lg">
-                            </div>
-                        </div>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold text-stone-800 mb-1">
+                            1. นักเรียนพบลวดลายทางศิลปะ สถาปัตยกรรม หรือหัตถกรรมในจังหวัดพิจิตร (เช่น ลายผ้าทอพื้นถิ่น ลายหน้าบันโบสถ์วิหาร หรือเครื่องจักสาน) ที่มีลักษณะสมมาตรหรือใช้รูปทรงเรขาคณิตคล้ายกับลายประจำยามหรือลายมรรค 8 หรือไม่ จงยกตัวอย่างและอธิบายลักษณะทางคณิตศาสตร์ที่พบ
+                        </label>
+                        <textarea id="s2_wisdom_q1" rows="3" placeholder="ยกตัวอย่างลวดลายที่พบในจังหวัดพิจิตร พร้อมอธิบายสมมาตรและรูปทรงเรขาคณิต..." class="lanna-input w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
-
-                    <!-- Pattern 2 -->
-                    <div class="bg-white border border-amber-300 rounded-xl p-4 space-y-2.5 text-xs">
-                        <div class="font-bold text-lanna-red text-sm border-b border-amber-100 pb-1">ตรวจสอบลายผ้า “1 หน่วยลายต้นแบบ” แบบที่ 2</div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">ชื่อผ้า / ลาย :</label>
-                            <input type="text" id="s3_f2_name" placeholder="ระบุชื่อผ้า/ลาย" class="lanna-input w-full p-2 rounded-lg">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">“1 หน่วยลายต้นแบบ” มีรูปทรง :</label>
-                            <input type="text" id="s3_f2_shape" placeholder="เช่น รูปแปดเหลี่ยม..." class="lanna-input w-full p-2 rounded-lg">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">ลักษณะการใช้สี (เฉพาะบน 1 หน่วยลายต้นแบบ) :</label>
-                            <div class="flex items-center gap-2">
-                                <select id="s3_f2_colorType" class="lanna-input p-2 rounded-lg">
-                                    <option value="สีเดียว">สีเดียว</option>
-                                    <option value="สีสลับ">สีสลับ</option>
-                                </select>
-                                <input type="text" id="s3_f2_colorCount" placeholder="จำนวน ... สี" class="lanna-input w-full p-2 rounded-lg">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">ต่อซ้ำลายโดยวิธี :</label>
-                            <select id="s3_f2_transform" class="lanna-input w-full p-2 rounded-lg">
-                                <option value="เลื่อนขนาน">เลื่อนขนาน</option>
-                                <option value="สะท้อน">สะท้อน</option>
-                                <option value="หมุน">หมุน</option>
-                                <option value="ย่อ / ขยาย">ย่อ / ขยาย</option>
-                                <option value="ไม่มีการทำซ้ำ">ไม่มีการทำซ้ำ</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">เหตุผล / ลักษณะการเกิดลวดลาย :</label>
-                            <textarea id="s3_f2_reason" rows="2" placeholder="อธิบายเหตุผล..." class="lanna-input w-full p-2 rounded-lg"></textarea>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="font-bold text-stone-700 block mb-0.5">ระยะแนวนอน (ซม.) :</label>
-                                <input type="text" id="s3_f2_w" placeholder="ซม." class="lanna-input w-full p-2 rounded-lg">
-                            </div>
-                            <div>
-                                <label class="font-bold text-stone-700 block mb-0.5">ระยะแนวตั้ง (ซม.) :</label>
-                                <input type="text" id="s3_f2_h" placeholder="ซม." class="lanna-input w-full p-2 rounded-lg">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pattern 3 -->
-                    <div class="bg-white border border-amber-300 rounded-xl p-4 space-y-2.5 text-xs">
-                        <div class="font-bold text-lanna-red text-sm border-b border-amber-100 pb-1">ตรวจสอบลายผ้า “1 หน่วยลายต้นแบบ” แบบที่ 3</div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">ชื่อผ้า / ลาย :</label>
-                            <input type="text" id="s3_f3_name" placeholder="ระบุชื่อผ้า/ลาย" class="lanna-input w-full p-2 rounded-lg">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">“1 หน่วยลายต้นแบบ” มีรูปทรง :</label>
-                            <input type="text" id="s3_f3_shape" placeholder="ระบุรูปทรง..." class="lanna-input w-full p-2 rounded-lg">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">ลักษณะการใช้สี (เฉพาะบน 1 หน่วยลายต้นแบบ) :</label>
-                            <div class="flex items-center gap-2">
-                                <select id="s3_f3_colorType" class="lanna-input p-2 rounded-lg">
-                                    <option value="สีเดียว">สีเดียว</option>
-                                    <option value="สีสลับ">สีสลับ</option>
-                                </select>
-                                <input type="text" id="s3_f3_colorCount" placeholder="จำนวน ... สี" class="lanna-input w-full p-2 rounded-lg">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">ต่อซ้ำลายโดยวิธี :</label>
-                            <select id="s3_f3_transform" class="lanna-input w-full p-2 rounded-lg">
-                                <option value="เลื่อนขนาน">เลื่อนขนาน</option>
-                                <option value="สะท้อน">สะท้อน</option>
-                                <option value="หมุน">หมุน</option>
-                                <option value="ย่อ / ขยาย">ย่อ / ขยาย</option>
-                                <option value="ไม่มีการทำซ้ำ">ไม่มีการทำซ้ำ</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-700 block mb-0.5">เหตุผล / ลักษณะการเกิดลวดลาย :</label>
-                            <textarea id="s3_f3_reason" rows="2" placeholder="อธิบายเหตุผล..." class="lanna-input w-full p-2 rounded-lg"></textarea>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="font-bold text-stone-700 block mb-0.5">ระยะแนวนอน (ซม.) :</label>
-                                <input type="text" id="s3_f3_w" placeholder="ซม." class="lanna-input w-full p-2 rounded-lg">
-                            </div>
-                            <div>
-                                <label class="font-bold text-stone-700 block mb-0.5">ระยะแนวตั้ง (ซม.) :</label>
-                                <input type="text" id="s3_f3_h" placeholder="ซม." class="lanna-input w-full p-2 rounded-lg">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mission 2: Sinh Garment Structure & Auto-Calculating 1:10 Scale Table -->
-            <div class="bg-lanna-paper lanna-border rounded-2xl p-5 space-y-4">
-                <h3 class="font-bold text-lanna-wood text-base border-b border-amber-200 pb-2">ภารกิจที่ 2 : แกะรอยผ้าซิ่นล้านนา</h3>
-
-                <div class="space-y-2.5 text-xs sm:text-sm">
-                    <div class="font-bold text-lanna-red">ก. แกะรอยผ้าซิ่นล้านนา</div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div>
-                            <label class="font-bold text-stone-800 block mb-1">หัวซิ่น คือ :</label>
-                            <input type="text" id="s3_sinh_hua" placeholder="อธิบายส่วนหัวซิ่น..." class="lanna-input w-full p-2.5 rounded-xl">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-800 block mb-1">ตัวซิ่น คือ :</label>
-                            <input type="text" id="s3_sinh_tua" placeholder="อธิบายส่วนตัวซิ่น..." class="lanna-input w-full p-2.5 rounded-xl">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-800 block mb-1">ตีนซิ่น คือ :</label>
-                            <input type="text" id="s3_sinh_teen" placeholder="อธิบายส่วนตีนซิ่น..." class="lanna-input w-full p-2.5 rounded-xl">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-800 block mb-1">ตีนจก คือ :</label>
-                            <input type="text" id="s3_sinh_jok" placeholder="อธิบายเทคนิคตีนจก..." class="lanna-input w-full p-2.5 rounded-xl">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-2.5">
-                    <div class="font-bold text-lanna-red text-xs sm:text-sm">ข. ตารางคำนวณเพื่อย่อส่วนผ้าซิ่นให้คงความงดงามตามต้นแบบ (คำนวณอัตราส่วน 1 : 10 อัตโนมัติ)</div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-xs sm:text-sm bg-white border border-amber-300 rounded-xl overflow-hidden">
-                            <thead class="bg-amber-100 text-lanna-wood font-bold">
-                                <tr>
-                                    <th class="p-2.5 text-left border-b border-amber-300">รายการ</th>
-                                    <th class="p-2.5 text-center border-b border-amber-300">ของจริง (ซม.)</th>
-                                    <th class="p-2.5 text-center border-b border-amber-300">อัตราส่วน</th>
-                                    <th class="p-2.5 text-center border-b border-amber-300">ความยาวบนแบบจำลอง (ซม.)</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-amber-100">
-                                <tr>
-                                    <td class="p-2.5 font-semibold">ความยาวหัวซิ่น</td>
-                                    <td class="p-2"><input type="number" step="0.1" id="s3_real_hua" oninput="calcSinhScale()" placeholder="0" class="lanna-input w-full p-1.5 rounded-lg text-center"></td>
-                                    <td class="p-2 text-center font-bold text-lanna-amber">1 : 10</td>
-                                    <td class="p-2"><input type="text" id="s3_model_hua" readonly placeholder="0.00" class="bg-amber-50 border border-amber-200 w-full p-1.5 rounded-lg text-center font-bold text-lanna-red"></td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 font-semibold">ความยาวตัวซิ่น</td>
-                                    <td class="p-2"><input type="number" step="0.1" id="s3_real_tua" oninput="calcSinhScale()" placeholder="0" class="lanna-input w-full p-1.5 rounded-lg text-center"></td>
-                                    <td class="p-2 text-center font-bold text-lanna-amber">1 : 10</td>
-                                    <td class="p-2"><input type="text" id="s3_model_tua" readonly placeholder="0.00" class="bg-amber-50 border border-amber-200 w-full p-1.5 rounded-lg text-center font-bold text-lanna-red"></td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 font-semibold">ความยาวตีนซิ่น</td>
-                                    <td class="p-2"><input type="number" step="0.1" id="s3_real_teen" oninput="calcSinhScale()" placeholder="0" class="lanna-input w-full p-1.5 rounded-lg text-center"></td>
-                                    <td class="p-2 text-center font-bold text-lanna-amber">1 : 10</td>
-                                    <td class="p-2"><input type="text" id="s3_model_teen" readonly placeholder="0.00" class="bg-amber-50 border border-amber-200 w-full p-1.5 rounded-lg text-center font-bold text-lanna-red"></td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 font-semibold">ความยาวตีนจก</td>
-                                    <td class="p-2"><input type="number" step="0.1" id="s3_real_jok" oninput="calcSinhScale()" placeholder="0" class="lanna-input w-full p-1.5 rounded-lg text-center"></td>
-                                    <td class="p-2 text-center font-bold text-lanna-amber">1 : 10</td>
-                                    <td class="p-2"><input type="text" id="s3_model_jok" readonly placeholder="0.00" class="bg-amber-50 border border-amber-200 w-full p-1.5 rounded-lg text-center font-bold text-lanna-red"></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="space-y-2.5 text-xs sm:text-sm">
-                    <div class="font-bold text-lanna-red">ค. วาดกรอบผ้าซิ่นตามขนาดที่คำนวณได้ และวางลายตีนจกไว้ในบริเวณตีนซิ่น</div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div>
-                            <label class="font-bold text-stone-800 block mb-1">ลายต้นแบบที่เลือก :</label>
-                            <input type="text" id="s3_chosen_motif" placeholder="ระบุชื่อลายต้นแบบ..." class="lanna-input w-full p-2.5 rounded-xl">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-800 block mb-1">วิธีต่อลาย (เลื่อนขนาน / สะท้อน / หมุนกี่องศา) :</label>
-                            <input type="text" id="s3_repeat_method" placeholder="ระบุวิธีต่อลายและระยะ/มุม..." class="lanna-input w-full p-2.5 rounded-xl">
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-800 block mb-1">ส่วนที่ออกแบบเพิ่มเติมจากต้นแบบ :</label>
-                            <textarea id="s3_added_part" rows="2" placeholder="ระบุส่วนที่ออกแบบเพิ่มเติม..." class="lanna-input w-full p-2.5 rounded-xl"></textarea>
-                        </div>
-                        <div>
-                            <label class="font-bold text-stone-800 block mb-1">ส่วนที่ยังคงลักษณะของผ้าต้นแบบ :</label>
-                            <textarea id="s3_kept_part" rows="2" placeholder="ระบุส่วนที่คงลักษณะเดิม..." class="lanna-input w-full p-2.5 rounded-xl"></textarea>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mission 3: Design Upload (Desmos / GSP / Hand Drawing) -->
-            <div class="bg-lanna-paper lanna-border rounded-2xl p-5 space-y-3">
-                <h3 class="font-bold text-lanna-wood text-base border-b border-amber-200 pb-2">ภารกิจที่ 3 : ออกแบบผ้าซิ่น (สามารถทำด้วยโปรแกรม DESMOS หรือ GSP หรือวาดมือได้)</h3>
-                <div class="border-2 border-dashed border-amber-400 rounded-xl p-4 bg-white text-center space-y-2.5">
-                    <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-lanna-red hover:opacity-95 text-white text-xs font-bold cursor-pointer transition">
-                        <i class="fa-solid fa-image"></i> แนบภาพรูปแบบผ้าซิ่นของกลุ่ม (Desmos / GSP / วาดมือ)
-                        <input type="file" accept="image/*" onchange="handleImageUpload(event, 's3_img_design')" class="hidden">
-                    </label>
-                    <div id="preview_s3_img_design" class="min-h-[150px] flex items-center justify-center bg-stone-50 rounded-xl overflow-hidden border border-stone-200 p-2">
-                        <span class="text-xs text-stone-400">ยังไม่ได้แนบรูปภาพ</span>
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold text-stone-800 mb-1">
+                            2. หากนักเรียนต้องการนำหลักการสร้างลายล้านนา (ความสมมาตร การหมุน และการขยายอัตราส่วน) มาประยุกต์ออกแบบลวดลายเอกลักษณ์ของเมืองพิจิตร (เช่น ลายจระเข้ บึงสีไฟ หรือดอกบัว) นักเรียนจะออกแบบและนำไปใช้ประโยชน์อย่างไร
+                        </label>
+                        <textarea id="s2_wisdom_q2" rows="3" placeholder="อธิบายแนวคิดการออกแบบและแนวทางการนำไปใช้ประโยชน์..." class="lanna-input w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
                 </div>
             </div>
@@ -1083,56 +917,17 @@
         <!-- PAGE 4: STATION 4 - ปฏิทินล้านนา                                  -->
         <!-- ================================================================= -->
         <section id="view-station4" class="hidden space-y-5">
-            <!-- Split Hero Header Tailored to Station 4: Lanna Lunar Calendar -->
-            <header class="relative rounded-2xl overflow-hidden border-2 border-lanna-gold shadow-lg bg-gradient-to-r from-[#0B1528] via-[#1B224A] to-[#3B2618] text-white">
-                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-4 p-5 sm:p-7">
-                    <div class="md:col-span-7 text-left space-y-2">
-                        <div class="text-amber-300 text-xs font-bold tracking-wider uppercase">✦ MATH LANNA CAMP • ฐานที่ 4 ✦</div>
-                        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400/15 border border-lanna-gold/60 text-amber-200 text-xs font-semibold">
-                            ค่ายบูรณาการล้านนากับการศึกษาเชิงคณิตศาสตร์
-                        </div>
-                        <h1 class="text-xl sm:text-2xl font-bold text-white leading-snug">
-                            กิจกรรมการเรียนรู้ “วิถีล้านนากับการศึกษาเชิงคณิตศาสตร์”
-                        </h1>
-                        <h2 class="text-lg sm:text-xl font-bold text-amber-300">
-                            ฐาน ปฏิทินล้านนา
-                        </h2>
-                        <div class="bg-black/30 border-l-4 border-lanna-gold rounded-r-xl p-2.5 text-xs text-stone-200 leading-relaxed space-y-0.5">
-                            <p>โดยความร่วมมือของ งานห้องเรียนพิเศษฯ กลุ่มสาระการเรียนรู้คณิตศาสตร์ โรงเรียนพิจิตรพิทยาคม สพม.พิจิตร และ วิทยากรค่าย “สพฐ.สร้างสรรค์ปันสุข” สพป.เชียงใหม่ 2</p>
-                            <p class="text-amber-300 font-semibold">วันที่ 7 ธันวาคม พ.ศ. 2569 ณ ศูนย์วัฒนธรรม มหาวิทยาลัยแม่โจ้ จ.เชียงใหม่</p>
-                        </div>
-                    </div>
-                    <div class="md:col-span-5 flex items-center justify-center">
-                        <!-- Lanna Lunar Wheel & Crescent SVG -->
-                        <svg class="w-full max-w-[260px] h-auto drop-shadow-md" viewBox="0 0 260 175" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="130" cy="88" r="68" stroke="#D4AF37" stroke-width="2" fill="#0F172A" fill-opacity="0.5"/>
-                            <circle cx="130" cy="88" r="52" stroke="#FDE68A" stroke-width="1.2" stroke-dasharray="4 4"/>
-                            <circle cx="130" cy="88" r="32" stroke="#D4AF37" stroke-width="1.5"/>
-                            <!-- 8 Directional Rays -->
-                            <g stroke="#FDE68A" stroke-width="1.2">
-                                <line x1="130" y1="20" x2="130" y2="36"/><line x1="130" y1="140" x2="130" y2="156"/>
-                                <line x1="62" y1="88" x2="78" y2="88"/><line x1="182" y1="88" x2="198" y2="88"/>
-                                <line x1="82" y1="40" x2="93" y2="51"/><line x1="167" y1="125" x2="178" y2="136"/>
-                                <line x1="178" y1="40" x2="167" y2="51"/><line x1="93" y1="125" x2="82" y2="136"/>
-                            </g>
-                            <!-- Golden Crescent Moon -->
-                            <path d="M135 66 C120 68, 114 82, 118 96 C122 108, 134 112, 144 108 C132 106, 126 96, 128 84 C130 74, 136 68, 142 66 Z" fill="#FDE68A"/>
-                        </svg>
-                    </div>
-                </div>
-            </header>
-
             <!-- Interactive Categorized Lanna Calendar Knowledge Explorer -->
             <div class="bg-lanna-paper lanna-border rounded-2xl p-5 space-y-4">
                 <div class="border-b border-amber-200 pb-2">
                     <h3 class="font-bold text-lanna-wood text-base flex items-center gap-2">
-                        <i class="fa-solid fa-book-atlas text-lanna-amber"></i> คลังใบความรู้ปฏิทินล้านนา (เลือกหมวดหมู่และประเภทของวันเพื่อดูความหมาย)
+                        <i class="fa-solid fa-book-atlas text-lanna-amber"></i> คลังใบความรู้โหราปักข์ล้านนาและปฏิทินล้านนา (เลือกหมวดหมู่และประเภทของวันเพื่อดูความหมาย)
                     </h3>
                 </div>
 
                 <!-- Category Tabs -->
                 <div class="flex flex-wrap gap-1.5" id="calendarCategoryTabs">
-                    <button type="button" onclick="selectCalendarCategory('tithi')" data-cat="tithi" class="cal-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-lanna-red text-white shadow-2xs cursor-pointer">1. ฝอยคำทวายวันติถีทั้ง 5</button>
+                    <button type="button" onclick="selectCalendarCategory('tithi')" data-cat="tithi" class="cal-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-lanna-red text-white shadow-2xs cursor-pointer">1. ฝอยคำทวายวันดิถีทั้ง 5</button>
                     <button type="button" onclick="selectCalendarCategory('kaokong')" data-cat="kaokong" class="cal-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-amber-300 text-lanna-wood hover:bg-amber-50 cursor-pointer">2. ระบบวันเก้ากอง & วันมงคล</button>
                     <button type="button" onclick="selectCalendarCategory('roek9')" data-cat="roek9" class="cal-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-amber-300 text-lanna-wood hover:bg-amber-50 cursor-pointer">3. ฝอยคำทวายฤกษ์ 9 ตัว</button>
                     <button type="button" onclick="selectCalendarCategory('fatee')" data-cat="fatee" class="cal-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-amber-300 text-lanna-wood hover:bg-amber-50 cursor-pointer">4. วันฟ้าตีแฉ่งเสส</button>
@@ -1183,44 +978,6 @@
         <!-- PAGE 5: STATION 5 - ตะแหลวล้านนา                                  -->
         <!-- ================================================================= -->
         <section id="view-station5" class="hidden space-y-5">
-            <!-- Split Hero Header Tailored to Station 5: 7-Layer Bamboo Talaeo -->
-            <header class="relative rounded-2xl overflow-hidden border-2 border-lanna-gold shadow-lg bg-gradient-to-r from-[#0B1528] via-[#13322E] to-[#3B2618] text-white">
-                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-4 p-5 sm:p-7">
-                    <div class="md:col-span-7 text-left space-y-2">
-                        <div class="text-amber-300 text-xs font-bold tracking-wider uppercase">✦ MATH LANNA CAMP • ฐานที่ 5 ✦</div>
-                        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400/15 border border-lanna-gold/60 text-amber-200 text-xs font-semibold">
-                            ค่ายบูรณาการล้านนากับการศึกษาเชิงคณิตศาสตร์
-                        </div>
-                        <h1 class="text-xl sm:text-2xl font-bold text-white leading-snug">
-                            กิจกรรมการเรียนรู้ “วิถีล้านนากับการศึกษาเชิงคณิตศาสตร์”
-                        </h1>
-                        <h2 class="text-lg sm:text-xl font-bold text-amber-300">
-                            ฐาน ตะแหลวล้านนา มหัศจรรย์เรขาคณิตจากภูมิปัญญาท้องถิ่น
-                        </h2>
-                        <div class="bg-black/30 border-l-4 border-lanna-gold rounded-r-xl p-2.5 text-xs text-stone-200 leading-relaxed space-y-0.5">
-                            <p>โดยความร่วมมือของ งานห้องเรียนพิเศษฯ กลุ่มสาระการเรียนรู้คณิตศาสตร์ โรงเรียนพิจิตรพิทยาคม สพม.พิจิตร และ วิทยากรค่าย “สพฐ.สร้างสรรค์ปันสุข” สพป.เชียงใหม่ 2</p>
-                            <p class="text-amber-300 font-semibold">วันที่ 7 ธันวาคม พ.ศ. 2569 ณ ศูนย์วัฒนธรรม มหาวิทยาลัยแม่โจ้ จ.เชียงใหม่</p>
-                        </div>
-                    </div>
-                    <div class="md:col-span-5 flex items-center justify-center">
-                        <!-- 7-Layer Woven Bamboo Talaeo Star & Crimson Tassel SVG -->
-                        <svg class="w-full max-w-[260px] h-auto drop-shadow-md" viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <g transform="translate(130, 82)">
-                                <!-- Interlaced Bamboo Strips -->
-                                <polygon points="0,-58 50,29 -50,29" stroke="#FDE68A" stroke-width="7" fill="none"/>
-                                <polygon points="0,58 50,-29 -50,-29" stroke="#D97706" stroke-width="7" fill="none"/>
-                                <polygon points="0,-58 50,29 -50,29" stroke="#FEF3C7" stroke-width="1.5" fill="none"/>
-                                <polygon points="0,58 50,-29 -50,-29" stroke="#FEF3C7" stroke-width="1.5" fill="none"/>
-                                <!-- Crimson Cord & Tassel -->
-                                <circle cx="0" cy="0" r="7" fill="#DC2626" stroke="#FDE68A" stroke-width="1.5"/>
-                                <line x1="0" y1="7" x2="0" y2="62" stroke="#EF4444" stroke-width="3"/>
-                                <path d="M-8,86 L0,60 L8,86 Z" fill="#DC2626"/>
-                            </g>
-                        </svg>
-                    </div>
-                </div>
-            </header>
-
             <!-- Mission 1: Explore 7-Layer Talaeo -->
             <div class="bg-lanna-paper lanna-border rounded-2xl p-5 space-y-4">
                 <div class="border-b border-amber-200 pb-2">
@@ -1445,23 +1202,23 @@
         const LANNA_CALENDAR_DATA = {
             tithi: [
                 {
-                    title: 'วันนันทาติถี',
+                    title: 'วันนันทาดิถี',
                     desc: 'ดีสร้างบ้าน วิหาร ศาลา ขุดสระหนองน้ำ ตัดช่อตุง อภิเษกเจ้าฟ้าเจ้าแผ่นดิน ออกเดินทางค้าขาย ดีนักแล'
                 },
                 {
-                    title: 'วันภัทราติถี',
+                    title: 'วันภัทราดิถี',
                     desc: 'แรกปกหอยอเรือน ย้ายที่อยู่ใหม่ ตัดไม้สร้างบ้าน กินแขกแต่งงาน ส่งตัวบ่าวสาว ออกเดินทางค้าขาย ใส่ชื่อลูกหลาน ดีนักแล'
                 },
                 {
-                    title: 'วันไชยาติถี',
+                    title: 'วันไชยาดิถี',
                     desc: 'ทำเครื่องข้า (อาวุธ) ควรแรกเรียนสวาสตรศิลป์ ก่อเมืองใหม่ ทำกลองไชยมงคล และแปลงรั้ว ดีนักแล'
                 },
                 {
-                    title: 'วันลิตตาติถี',
+                    title: 'วันลิตตาดิถี',
                     desc: 'แรกสร้างปราสาทราชมนเทียร ควรทำไร่ใส่นา ทำถนน ทำแก้วแหวนมงคล สู่ขวัญ เข้าเฝ้านาย'
                 },
                 {
-                    title: 'วันปุณณาติถี',
+                    title: 'วันปุณณาดิถี',
                     desc: 'แรกสร้างเวียงวัง ย้ายที่อยู่ใหม่ เอาข้าวใหม่ใส่ยุ้งฉาง เพิ่มยศถาบรรดาศักดิ์ แรกเรียนดีนักแล'
                 }
             ],
@@ -1572,19 +1329,19 @@
             criteria: [
                 {
                     title: 'เกณฑ์ในการพิจารณาวันแต่งงาน',
-                    desc: '1. ต้องเป็นวันหัวเรียงหมอน\n2. ต้องเป็นวันคู่โดยเฉพาะ (ยกเว้นเดือน 10 ช่วงเข้าพรรษา)\n3. ต้องไม่อยู่ในเทศกาลเข้าพรรษา\n4. ต้องไม่เป็นวันปรัสสทา (วันเสียประจำเดือน)\n5. ถ้าตรงกับวันภัทราติถี หรือวันเสาร์ยิ่งดี\n6. หลีกเลี่ยง เดือนยี่ วัน สี วัน ใส้ วัน สัน / เดือนสี่ วัน สะง้า วัน เส็ด / เดือนหก วัน ใจ้ วัน ใค้ / เดือนแปด วัน ยี วัน เหม้า / เดือนสิบ วัน สี วัน ใส้\n7. หลีกเลี่ยงวันม้วยบ่าวสาว (ขึ้น 11, 12 ค่ำ และแรม 8 ค่ำของทุกเดือน)'
+                    desc: '1. ต้องเป็นวันหัวเรียงหมอน\n2. ต้องเป็นวันคู่โดยเฉพาะ (ยกเว้นเดือน 10 ช่วงเข้าพรรษา)\n3. ต้องไม่อยู่ในเทศกาลเข้าพรรษา\n4. ต้องไม่เป็นวันปรัสสทา (วันเสียประจำเดือน)\n5. ถ้าตรงกับวันภัทราดิถี หรือวันเสาร์ยิ่งดี\n6. หลีกเลี่ยง เดือนยี่ วัน สี วัน ใส้ วัน สัน / เดือนสี่ วัน สะง้า วัน เส็ด / เดือนหก วัน ใจ้ วัน ใค้ / เดือนแปด วัน ยี วัน เหม้า / เดือนสิบ วัน สี วัน ใส้\n7. หลีกเลี่ยงวันม้วยบ่าวสาว (ขึ้น 11, 12 ค่ำ และแรม 8 ค่ำของทุกเดือน)'
                 },
                 {
                     title: 'เกณฑ์ในการพิจารณาซื้อรถใหม่',
-                    desc: '1. ต้องไม่เป็นวันปรัสสทา (วันเสียประจำเดือน)\n2. หลีกเลี่ยงวันอังคารเพราะเป็นวันแรง\n3. หลีกเลี่ยงวันขึ้นและแรม 8 ค่ำ (กาลกิณีตกยัวยาน)\n4. ดูฤกษ์ยามของแต่ละวันประกอบ\n5. ถ้าตรงกับวันลิตตาติถียิ่งดี\n6. ฟ้าตีแฉ่งเสส 2, 4, 5, 6'
+                    desc: '1. ต้องไม่เป็นวันปรัสสทา (วันเสียประจำเดือน)\n2. หลีกเลี่ยงวันอังคารเพราะเป็นวันแรง\n3. หลีกเลี่ยงวันขึ้นและแรม 8 ค่ำ (กาลกิณีตกยัวยาน)\n4. ดูฤกษ์ยามของแต่ละวันประกอบ\n5. ถ้าตรงกับวันลิตตาดิถียิ่งดี\n6. ฟ้าตีแฉ่งเสส 2, 4, 5, 6'
                 },
                 {
                     title: 'เกณฑ์ในการพิจารณาขึ้นบ้านใหม่เปิดร้านใหม่',
-                    desc: '1. ต้องไม่เป็นวันปรัสสทา (วันเสียประจำเดือน)\n2. ฟ้าตีแฉ่งเสส 2, 4, 5, 6\n3. ต้องเป็นเดือนคู่ เดือน ยี่, 4, 6, 8, 10, 12\n4. ถ้าตรงกับวันภัทราติถีหรือวันเสาร์ยิ่งดี\n5. ดูฤกษ์ยามและโยคของแต่ละวันประกอบ'
+                    desc: '1. ต้องไม่เป็นวันปรัสสทา (วันเสียประจำเดือน)\n2. ฟ้าตีแฉ่งเสส 2, 4, 5, 6\n3. ต้องเป็นเดือนคู่ เดือน ยี่, 4, 6, 8, 10, 12\n4. ถ้าตรงกับวันภัทราดิถีหรือวันเสาร์ยิ่งดี\n5. ดูฤกษ์ยามและโยคของแต่ละวันประกอบ'
                 },
                 {
                     title: 'เกณฑ์ในการพิจารณาการฌาปนกิจศพ',
-                    desc: '1. ต้องไม่ตรงกับวันเก้ากอง\n2. ต้องไม่ตรงกับวันลิตตาติถี\n3. ต้องไม่ตรงกับวันศุกร์ วันพุธ วันอังคาร วันเกิดผู้ตาย (บางท้องที่)\n4. ต้องไม่ตรงกับวันศีลหลวง (วันพระใหญ่) และวันปรัสสทา (วันเสียประจำเดือน)\nหมายเหตุ : หากมีความจำเป็นจริงๆ ให้ยึดเฉพาะข้อที่ 1'
+                    desc: '1. ต้องไม่ตรงกับวันเก้ากอง\n2. ต้องไม่ตรงกับวันลิตตาดิถี\n3. ต้องไม่ตรงกับวันศุกร์ วันพุธ วันอังคาร วันเกิดผู้ตาย (บางท้องที่)\n4. ต้องไม่ตรงกับวันศีลหลวง (วันพระใหญ่) และวันปรัสสทา (วันเสียประจำเดือน)\nหมายเหตุ : หากมีความจำเป็นจริงๆ ให้ยึดเฉพาะข้อที่ 1'
                 }
             ]
         };
@@ -1694,7 +1451,50 @@
                         pill.className = 'nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-white/10 hover:bg-white/20 text-amber-100';
                     }
                 }
+                const art = document.getElementById(`hero-art-${v}`);
+                if (art) art.classList.toggle('hidden', v !== route);
             });
+
+            // Update unified hero banner title & pill to emphasize current station clearly
+            const heroMeta = {
+                home: {
+                    pill: 'ค่ายบูรณาการล้านนากับการศึกษาเชิงคณิตศาสตร์',
+                    kicker: 'แนวคิดหลักประจำค่าย',
+                    title: '“ท้องถิ่นล้านนา คุณค่าแห่งวัฒนธรรม และความงดงามทางคณิตศาสตร์”'
+                },
+                station1: {
+                    pill: 'ฐานกิจกรรมการเรียนรู้ที่ 1',
+                    kicker: 'ฐานที่ 1 • โคมล้านนา',
+                    title: 'ฐาน โคมล้านนา รูปทรงเรขาคณิตที่สะท้อนความเชื่อแบบล้านนา'
+                },
+                station2: {
+                    pill: 'ฐานกิจกรรมการเรียนรู้ที่ 2',
+                    kicker: 'ฐานที่ 2 • ลายล้านนา',
+                    title: 'ใบงานกิจกรรม : ลายล้านนา (ลายประจำยาม & ลายมรรค 8)'
+                },
+                station3: {
+                    pill: 'ฐานกิจกรรมการเรียนรู้ที่ 3',
+                    kicker: 'ฐานที่ 3 • ลายผ้าและการแต่งกาย',
+                    title: 'ฐาน ลายผ้าและการแต่งกายแบบล้านนา'
+                },
+                station4: {
+                    pill: 'ฐานกิจกรรมการเรียนรู้ที่ 4',
+                    kicker: 'ฐานที่ 4 • ปฏิทินล้านนาและโหราปักข์',
+                    title: 'ฐาน ปฏิทินล้านนา'
+                },
+                station5: {
+                    pill: 'ฐานกิจกรรมการเรียนรู้ที่ 5',
+                    kicker: 'ฐานที่ 5 • ตะแหลวล้านนา',
+                    title: 'ฐาน ตะแหลวล้านนา มหัศจรรย์เรขาคณิตจากภูมิปัญญาท้องถิ่น'
+                }
+            };
+            const meta = heroMeta[route] || heroMeta.home;
+            const pillEl = document.getElementById('hero-station-pill');
+            const kickerEl = document.getElementById('hero-station-kicker');
+            const titleEl = document.getElementById('hero-station-title');
+            if (pillEl) pillEl.textContent = meta.pill;
+            if (kickerEl) kickerEl.textContent = meta.kicker;
+            if (titleEl) titleEl.textContent = meta.title;
 
             const isStation = route !== 'home';
             document.getElementById('stationControlBar').classList.toggle('hidden', !isStation);
@@ -1766,7 +1566,10 @@
                 if (removeBtn) removeBtn.classList.remove('hidden');
             } else {
                 const isLandscape = key === 's2_img_1' || key === 's2_img_2';
-                box.innerHTML = `<span class="text-xs text-stone-400">${isLandscape ? 'ยังไม่ได้แนบรูปภาพ (แนะนำรูปถ่ายแนวนอน)' : 'ยังไม่ได้แนบรูปภาพ'}</span>`;
+                const emptyText = key === 's1_img_fabric'
+                    ? 'ยังไม่ได้แนบรูปแบบจำลองการตัดผ้า'
+                    : (isLandscape ? 'ยังไม่ได้แนบรูปภาพ (แนะนำรูปถ่ายแนวนอน)' : 'ยังไม่ได้แนบรูปภาพ');
+                box.innerHTML = `<span class="text-xs text-stone-400">${emptyText}</span>`;
                 if (removeBtn) removeBtn.classList.add('hidden');
             }
         }
@@ -2269,8 +2072,9 @@
                 if (currentRoute === 'station1') {
                     addSectionHeading('ภารกิจที่ 1 : สำรวจโคมล้านนาและวิเคราะห์รูปทรงเรขาคณิต');
                     addQA('1. ชื่อโคมล้านนาที่กลุ่มศึกษา และโอกาสในการใช้งานตามประเพณีล้านนา', f.s1_q1);
-                    addQA('2. รูปทรงเรขาคณิต 3 มิติ และรูปเรขาคณิต 2 มิติที่เป็นส่วนประกอบของโคม', f.s1_q2);
-                    addQA('3. จำนวนแกนสมมาตร และการแปลงทางเรขาคณิตที่พบ', f.s1_q3);
+                    addQA('2. การสร้างโคมรูปดาว 1 โคม ต้องใช้ผ้า รูปแบบใดบ้าง และอย่างละเท่าใด', f.s1_q2);
+                    addQA('3. ถ้า นักเรียนมีผ้าดิบขนาด 50 × 50 ตารางเซนติเมตร นักเรียนสามารถตัดผ้าเพื่อทำโคมรูปดาวได้หรือไม่ ถ้าได้สามารถสร้างได้สูงสุดกี่โคม (พร้อมแบบจำลองการตัดผ้า)', f.s1_q3);
+                    await addCanvasOrImagePair('แบบจำลองการตัดผ้าดิบ 50 × 50 ตร.ซม.', appState.images.s1_img_fabric, false, 'ข้อมูลประกอบเพิ่มเติม', null, false);
                     addQA('4. การวัดขนาดโครงสร้างโคม (ความกว้าง ความสูง และมุมระหว่างซี่ไม้ไผ่)', f.s1_q4);
                     addSectionHeading('ภารกิจที่ 2 : ภาพร่างโครงสร้าง 3 มิติ และรูปคลี่ 2 มิติ');
                     await addCanvasOrImagePair('ภาพร่างโครงสร้างโคม 3 มิติ', appState.images.s1_img_3d, false, 'ภาพรูปคลี่ 2 มิติ (Net) ของโคม', appState.images.s1_img_net, false);
@@ -2288,6 +2092,9 @@
                     addQA('ข้อ 3 ประวัติและคุณค่าลายล้านนา และการสืบทอดในปัจจุบัน', f.s2_q3);
                     addQA('สรุปสิ่งที่ได้เรียนรู้ : คณิตศาสตร์ที่ซ่อนอยู่ในภูมิปัญญาลายล้านนา', f.s2_sum1);
                     addQA('สรุปสิ่งที่ได้เรียนรู้ : วิธีประยุกต์ใช้คณิตศาสตร์ของคนโบราณ', f.s2_sum2);
+                    addSectionHeading('ตอนที่ 5 : เชื่อมโยงภูมิปัญญา : จากลายล้านนาสู่เมืองพิจิตร');
+                    addQA('1. ตัวอย่างลวดลายในจังหวัดพิจิตรที่มีลักษณะสมมาตรหรือเรขาคณิตคล้ายลายล้านนา พร้อมอธิบายลักษณะทางคณิตศาสตร์', f.s2_wisdom_q1);
+                    addQA('2. การประยุกต์หลักการสร้างลายล้านนามาออกแบบลวดลายเอกลักษณ์เมืองพิจิตรและการนำไปใช้ประโยชน์', f.s2_wisdom_q2);
                 } else if (currentRoute === 'station3') {
                     addSectionHeading('ภารกิจที่ 1 : ถอดรหัส “1 หน่วยลายล้านนา” (3 รูปแบบ)');
                     [1, 2, 3].forEach(n => {
