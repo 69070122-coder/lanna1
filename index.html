@@ -194,105 +194,114 @@
             }
         }
 
-        /* Clean A4 Document Styling when generating direct PDF download */
-        .pdf-export-mode {
-            background: #FFFFFF !important;
-            color: #000000 !important;
-            width: 794px !important; /* Standard A4 width at 96 DPI */
-            max-width: 794px !important;
-            margin: 0 auto !important;
-            padding: 16px !important;
+        /* Dedicated Fixed-Width A4 Export Document Styling (760px exact width) */
+        #pdfExportSandbox {
+            position: fixed;
+            left: -10000px;
+            top: 0;
+            width: 760px;
+            background: #FFFFFF;
+            z-index: -9999;
+            pointer-events: none;
         }
 
-        .pdf-export-mode .no-print {
-            display: none !important;
-        }
-
-        .pdf-export-mode .print-only {
-            display: block !important;
-        }
-
-        .pdf-export-mode .lanna-border {
-            border: 1.5px solid #8B2626 !important;
-            box-shadow: none !important;
-        }
-
-        .pdf-export-mode .header-banner {
-            background: #fdfbf7 !important;
-            color: #1a1a1a !important;
-            border: 2px solid #8B2626 !important;
-            padding: 14px !important;
-        }
-
-        .pdf-export-mode .header-banner * {
-            color: #1a1a1a !important;
-        }
-
-        .pdf-export-mode .badge-accent {
-            border: 1px solid #8B2626 !important;
-            background: #ffffff !important;
-            color: #8B2626 !important;
-        }
-
-        .pdf-export-mode .bg-lanna-cream {
-            background: #FFFFFF !important;
-            padding: 16px !important;
-        }
-
-        .pdf-export-mode .lanna-card {
-            box-shadow: none !important;
-            border: 1px solid #9ca3af !important;
-            background: #FFFFFF !important;
-            margin-bottom: 12px !important;
-            padding: 12px 14px !important;
-            page-break-inside: avoid;
-            break-inside: avoid;
-        }
-
-        .pdf-export-mode .question-block {
-            page-break-inside: avoid;
-            break-inside: avoid;
-        }
-
-        .pdf-export-mode textarea.worksheet-input,
-        .pdf-export-mode .image-upload-controls {
-            display: none !important;
-        }
-
-        .pdf-export-mode .print-answer-box {
-            display: block !important;
-            min-height: 64px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 8px 10px;
-            background-color: #fafafa !important;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            font-size: 13px;
-            line-height: 1.5;
+        .a4-export-sheet {
+            width: 760px;
+            max-width: 760px;
+            box-sizing: border-box;
+            background: #FFFFFF;
             color: #111827;
-            margin-top: 4px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 13.5px;
+            line-height: 1.55;
+            padding: 6px 8px;
         }
 
-        .pdf-export-mode .print-answer-empty {
-            background-image: repeating-linear-gradient(transparent, transparent 23px, #d1d5db 23px, #d1d5db 24px) !important;
-            min-height: 72px;
+        .a4-export-sheet * {
+            box-sizing: border-box;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
         }
 
-        .pdf-export-mode input[type="text"],
-        .pdf-export-mode select {
-            border: none !important;
-            border-bottom: 1px dotted #374151 !important;
-            background: transparent !important;
-            padding: 2px 4px !important;
-            color: #000000 !important;
-            font-weight: 600 !important;
+        .a4-export-header {
+            border: 2px solid #8B2626;
+            border-radius: 10px;
+            background: #FDFBF7;
+            padding: 14px 18px;
+            text-align: center;
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
 
-        .pdf-export-mode .image-preview-frame {
-            border: 1px solid #9ca3af !important;
-            background: #ffffff !important;
-            height: 180px !important;
+        .a4-export-card {
+            border: 1px solid #9CA3AF;
+            border-radius: 8px;
+            background: #FFFFFF;
+            padding: 11px 14px;
+            margin-bottom: 10px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .a4-export-mission-badge {
+            display: inline-block;
+            background: #8B2626;
+            color: #FFFFFF;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+
+        .a4-export-answer {
+            margin-top: 6px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            background: #FAFAFA;
+            padding: 8px 10px;
+            min-height: 68px;
+            white-space: pre-wrap;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #111827;
+        }
+
+        .a4-export-answer-empty {
+            background-image: repeating-linear-gradient(transparent, transparent 22px, #D1D5DB 22px, #D1D5DB 23px);
+            min-height: 70px;
+        }
+
+        .a4-export-img-grid {
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .a4-export-img-col {
+            flex: 1;
+            width: 50%;
+            border: 1px dashed #9CA3AF;
+            border-radius: 8px;
+            padding: 8px;
+            background: #FFFDF9;
+            text-align: center;
+        }
+
+        .a4-export-img-box {
+            width: 100%;
+            height: 175px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 6px;
         }
     </style>
 </head>
@@ -314,15 +323,15 @@
                 </div>
 
                 <!-- Direct Save PDF Button -->
-                <button type="button" onclick="downloadPDF()" class="flex items-center gap-1.5 bg-gradient-to-r from-lanna-red to-[#6b1a1a] text-white border border-lanna-gold/60 font-heading font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg shadow hover:brightness-110 active:scale-95 transition cursor-pointer">
+                <button type="button" id="topPdfBtn" onclick="downloadPDF()" class="flex items-center gap-1.5 bg-gradient-to-r from-lanna-red to-[#6b1a1a] text-white border border-lanna-gold/60 font-heading font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg shadow hover:brightness-110 active:scale-95 transition cursor-pointer">
                     <i class="fa-solid fa-file-arrow-down text-lanna-gold"></i>
-                    <span>ดาวน์โหลด PDF</span>
+                    <span>ดาวน์โหลด PDF (บันทึกลงเครื่อง)</span>
                 </button>
 
                 <!-- Print Button -->
                 <button type="button" onclick="handlePrint()" class="flex items-center gap-1.5 bg-gradient-to-r from-lanna-goldDark via-lanna-gold to-lanna-goldDark text-lanna-dark font-heading font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg shadow hover:brightness-110 active:scale-95 transition cursor-pointer">
                     <i class="fa-solid fa-print"></i>
-                    <span class="hidden sm:inline">สั่งพิมพ์</span>
+                    <span class="hidden sm:inline">พิมพ์เอกสาร (Print)</span>
                 </button>
             </div>
         </div>
@@ -696,12 +705,12 @@
                 <div class="w-full sm:w-auto flex flex-col sm:flex-row items-center gap-3">
                     <button type="button" onclick="handlePrint()" class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-lanna-goldDark bg-lanna-goldLight/40 hover:bg-lanna-goldLight/70 text-lanna-brown font-heading font-semibold text-sm sm:text-base transition cursor-pointer">
                         <i class="fa-solid fa-print"></i>
-                        <span>สั่งพิมพ์เอกสาร</span>
+                        <span>พิมพ์เอกสาร (Print)</span>
                     </button>
 
-                    <button type="button" onclick="downloadPDF()" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-lanna-red to-[#6b1a1a] hover:brightness-110 text-white font-heading font-semibold text-sm sm:text-base shadow-lg transition cursor-pointer">
+                    <button type="button" id="bottomPdfBtn" onclick="downloadPDF()" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-lanna-red to-[#6b1a1a] hover:brightness-110 text-white font-heading font-semibold text-sm sm:text-base shadow-lg transition cursor-pointer">
                         <i class="fa-solid fa-file-arrow-down text-lanna-gold"></i>
-                        <span>บันทึกเป็นไฟล์ PDF ลงเครื่อง</span>
+                        <span>ดาวน์โหลด PDF (บันทึกลงเครื่อง)</span>
                     </button>
                 </div>
             </footer>
@@ -1040,72 +1049,302 @@
         }
 
         /**
-         * Directly generate and download an A4 PDF file to the user's device using html2pdf.js
+         * Escape HTML special characters safely for clean A4 export rendering
+         */
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /**
+         * Build a dedicated fixed-width (760px) clean A4 HTML document structure
+         * so html2pdf renders identically on mobile phones and desktops without clipping
+         */
+        function buildCleanA4ExportHTML() {
+            const firstName = escapeHtml((formState.firstName || '').trim()) || '........................................';
+            const lastName = escapeHtml((formState.lastName || '').trim()) || '........................................';
+            const classroom = formState.classroom ? `ห้อง ${escapeHtml(formState.classroom)}` : 'ไม่ได้ระบุห้องเรียน';
+            const group = formState.group ? escapeHtml(formState.group) : 'ไม่ได้ระบุกลุ่ม';
+
+            const renderAnswer = (val) => {
+                const trimmed = (val || '').trim();
+                if (trimmed) {
+                    return `<div class="a4-export-answer">${escapeHtml(trimmed)}</div>`;
+                }
+                return `<div class="a4-export-answer a4-export-answer-empty"></div>`;
+            };
+
+            const img3DHtml = formState.img3D
+                ? `<img src="${formState.img3D}" style="max-width: 100%; max-height: 100%; object-fit: contain;" alt="ภาพร่าง 3 มิติ" />`
+                : `<span style="color: #9CA3AF; font-size: 12px;">ไม่ได้แนบรูปภาพร่าง 3 มิติ</span>`;
+
+            const img2DHtml = formState.img2D
+                ? `<img src="${formState.img2D}" style="max-width: 100%; max-height: 100%; object-fit: contain;" alt="รูปคลี่แบบ 2 มิติ" />`
+                : `<span style="color: #9CA3AF; font-size: 12px;">ไม่ได้แนบรูปร่างคลี่แบบ 2 มิติ</span>`;
+
+            return `
+                <div class="a4-export-sheet">
+                    <!-- Header Banner -->
+                    <div class="a4-export-header">
+                        <div style="display: inline-block; border: 1px solid #8B2626; color: #8B2626; font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 700; padding: 2px 12px; border-radius: 999px; margin-bottom: 6px;">
+                            ✦ MATH LANNA CAMP ✦
+                        </div>
+                        <div style="font-family: 'Noto Serif Thai', 'Prompt', sans-serif; font-size: 19px; font-weight: 700; color: #3E2723; line-height: 1.35; margin-bottom: 6px;">
+                            กิจกรรมการเรียนรู้ “วิถีล้านนากับการศึกษาเชิงคณิตศาสตร์”
+                        </div>
+                        <div style="display: inline-block; background: #8B2626; color: #FFFFFF; font-family: 'Prompt', sans-serif; font-size: 13.5px; font-weight: 600; padding: 4px 14px; border-radius: 6px; margin-bottom: 8px;">
+                            ฐาน : โคมล้านนา รูปทรงเรขาคณิตที่สะท้อนความเชื่อแบบล้านนา
+                        </div>
+                        <div style="font-size: 11.5px; color: #374151; line-height: 1.45;">
+                            โดยความร่วมมือของ งานห้องเรียนพิเศษฯ กลุ่มสาระการเรียนรู้คณิตศาสตร์ โรงเรียนพิจิตรพิทยาคม สพม.พิจิตร<br/>
+                            และ วิทยากรค่าย “สพฐ.สร้างสรรค์ปันสุข” สพป.เชียงใหม่ 2
+                        </div>
+                        <div style="font-size: 12px; font-weight: 600; color: #8B2626; margin-top: 5px;">
+                            วันที่ 7 ธันวาคม พ.ศ. 2569 &nbsp;|&nbsp; ณ ศูนย์วัฒนธรรม มหาวิทยาลัยแม่โจ้ จ.เชียงใหม่
+                        </div>
+                    </div>
+
+                    <!-- Student Information Card -->
+                    <div class="a4-export-card" style="border: 1.5px solid #AA8220;">
+                        <div style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 14px; color: #3E2723; border-bottom: 1px solid #E5E7EB; padding-bottom: 5px; margin-bottom: 8px;">
+                            ข้อมูลผู้เรียนรู้ (Student Information)
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <tr>
+                                <td style="width: 50%; padding: 4px 8px 4px 0;">
+                                    <strong>ชื่อ :</strong> <span style="border-bottom: 1px dotted #4B5563; padding: 0 6px;">${firstName}</span>
+                                </td>
+                                <td style="width: 50%; padding: 4px 0 4px 8px;">
+                                    <strong>นามสกุล :</strong> <span style="border-bottom: 1px dotted #4B5563; padding: 0 6px;">${lastName}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 50%; padding: 6px 8px 2px 0;">
+                                    <strong>ห้องเรียน :</strong> <span style="border-bottom: 1px dotted #4B5563; padding: 0 6px; font-weight: 600;">${classroom}</span>
+                                </td>
+                                <td style="width: 50%; padding: 6px 0 2px 8px;">
+                                    <strong>กลุ่ม :</strong> <span style="border-bottom: 1px dotted #4B5563; padding: 0 6px; font-weight: 600;">${group}</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Learning Objectives -->
+                    <div class="a4-export-card" style="background: #FFFBEB; border-color: #FCD34D;">
+                        <div style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 13.5px; color: #8B2626; margin-bottom: 4px;">
+                            เป้าหมายการเรียนรู้ : เพื่อให้นักเรียนสามารถ
+                        </div>
+                        <ol style="margin: 0; padding-left: 20px; font-size: 12.5px; color: #1F2937; line-height: 1.5;">
+                            <li>อธิบายประวัติ ความเป็นมา ความเชื่อ และการใช้ประโยชน์ของโคมล้านนาได้</li>
+                            <li>วิเคราะห์และเชื่อมโยงองค์ประกอบของโคมล้านนากับความรู้ทางคณิตศาสตร์ได้</li>
+                            <li>เปรียบเทียบและเชื่อมโยงภูมิปัญญาโคมล้านนากับวัฒนธรรมและภูมิปัญญาท้องถิ่นจังหวัดพิจิตร</li>
+                            <li>เสนอแนวทางอนุรักษ์และพัฒนาภูมิปัญญาท้องถิ่นโดยประยุกต์ใช้ความรู้ทางคณิตศาสตร์อย่างสร้างสรรค์</li>
+                        </ol>
+                    </div>
+
+                    <!-- Mission 1 Header -->
+                    <div style="margin: 12px 0 6px 0; padding-bottom: 4px; border-bottom: 1.5px solid #8B2626; page-break-after: avoid; break-after: avoid;">
+                        <span class="a4-export-mission-badge">ภารกิจที่ 1</span>
+                        <span style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 14.5px; color: #3E2723;">
+                            เปิดประตูสู่วิถีล้านนา : เรียนรู้เรื่องราวของโคมล้านนา
+                        </span>
+                    </div>
+
+                    <!-- Mission 1 Q1 -->
+                    <div class="a4-export-card">
+                        <div style="font-weight: 700; color: #111827;">
+                            1. โคมล้านนามีประวัติความเป็นมาและมีความสำคัญต่อวิถีชีวิตของชาวล้านนาอย่างไร
+                        </div>
+                        ${renderAnswer(formState.m1_q1)}
+                    </div>
+
+                    <!-- Mission 1 Q2 -->
+                    <div class="a4-export-card">
+                        <div style="font-weight: 700; color: #111827;">
+                            2. ชาวล้านนานิยมนำโคมไปใช้ในประเพณีหรือโอกาสใดบ้าง และการใช้โคมในแต่ละโอกาสมีความหมายหรือสะท้อนความเชื่ออย่างไร
+                        </div>
+                        ${renderAnswer(formState.m1_q2)}
+                    </div>
+
+                    <!-- Mission 2 Header -->
+                    <div style="margin: 12px 0 6px 0; padding-bottom: 4px; border-bottom: 1.5px solid #1E3A5F; page-break-after: avoid; break-after: avoid;">
+                        <span class="a4-export-mission-badge" style="background: #1E3A5F;">ภารกิจที่ 2</span>
+                        <span style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 14.5px; color: #3E2723;">
+                            ถอดรหัสคณิตศาสตร์ : ช่างโคมรุ่นเยาว์กับการวางแผนวัสดุ
+                        </span>
+                    </div>
+
+                    <!-- Mission 2 Q1 (3D & 2D Images) -->
+                    <div class="a4-export-card">
+                        <div style="font-size: 12px; color: #374151; background: #FEF3C7; border-left: 3px solid #D4AF37; padding: 4px 8px; margin-bottom: 6px;">
+                            ช่างทำโคมล้านนาอาศัยความรู้และทักษะทางคณิตศาสตร์ในการออกแบบรูปทรงและลวดลาย เพื่อให้โคมมีความสวยงาม สมดุล และมีความแข็งแรง
+                        </div>
+                        <div style="font-weight: 700; color: #111827;">
+                            1. นักเรียนวาดภาพร่าง 3 มิติ และวาดรูปคลี่แบบ 2 มิติของชิ้นส่วนประกอบโคม จากการเลือกรูปแบบโคมล้านนาที่กลุ่มต้องการสร้าง <span style="font-weight: 400; color: #4B5563;">(เช่น โคมดาว โคมแปดเหลี่ยม โคมเพชร หรือรูปทรงประยุกต์ใหม่)</span>
+                        </div>
+                        <div class="a4-export-img-grid">
+                            <div class="a4-export-img-col">
+                                <div style="font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 12.5px; color: #3E2723;">
+                                    ภาพร่าง 3 มิติ
+                                </div>
+                                <div class="a4-export-img-box">
+                                    ${img3DHtml}
+                                </div>
+                            </div>
+                            <div class="a4-export-img-col">
+                                <div style="font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 12.5px; color: #3E2723;">
+                                    รูปร่างคลี่แบบ 2 มิติ
+                                </div>
+                                <div class="a4-export-img-box">
+                                    ${img2DHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mission 2 Q2 -->
+                    <div class="a4-export-card">
+                        <div style="font-weight: 700; color: #111827;">
+                            2. นักเรียนคิดว่าการสร้างโคมหนึ่งใบต้องใช้การวัดหรือคำนวณทางคณิตศาสตร์ใดบ้าง
+                        </div>
+                        ${renderAnswer(formState.m2_q2)}
+                    </div>
+
+                    <!-- Mission 2 Q3 -->
+                    <div class="a4-export-card">
+                        <div style="font-weight: 700; color: #111827;">
+                            3. ในระหว่างการขึ้นโครงไม้ไผ่ การผูกเชือก หรือการติดกระดาษสา กลุ่มของนักเรียนพบปัญหาความคลาดเคลื่อนทางสัดส่วน มุมเรขาคณิต หรือความสมดุลหรือไม่ <span style="font-weight: 400; color: #4B5563;">(อธิบายปัญหาและแนวทางแก้ไข)</span>
+                        </div>
+                        ${renderAnswer(formState.m2_q3)}
+                    </div>
+
+                    <!-- Mission 3 Header -->
+                    <div style="margin: 12px 0 6px 0; padding-bottom: 4px; border-bottom: 1.5px solid #B45309; page-break-after: avoid; break-after: avoid;">
+                        <span class="a4-export-mission-badge" style="background: #B45309;">ภารกิจที่ 3</span>
+                        <span style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 14.5px; color: #3E2723;">
+                            เชื่อมโยงภูมิปัญญา : จากโคมล้านนาสู่เมืองพิจิตร
+                        </span>
+                    </div>
+
+                    <!-- Mission 3 Q1 -->
+                    <div class="a4-export-card">
+                        <div style="font-size: 12px; color: #374151; background: #FEF2F2; border-left: 3px solid #8B2626; padding: 4px 8px; margin-bottom: 6px;">
+                            นักเรียนได้เรียนรู้เกี่ยวกับโคมล้านนาเป็นงานหัตถกรรมที่สะท้อนอัตลักษณ์ ความเชื่อ และภูมิปัญญาของชาวล้านนา แล้วจังหวัดพิจิตรของเรามีภูมิปัญญาหรือวัฒนธรรมท้องถิ่นใดบ้างที่สามารถนำมาเชื่อมโยงกับการสร้างสรรค์งานหัตถกรรมได้ ให้นักเรียนร่วมกันอภิปรายและตอบคำถาม
+                        </div>
+                        <div style="font-weight: 700; color: #111827;">
+                            1. จากการศึกษาโคมล้านนาและภูมิปัญญาท้องถิ่นจังหวัดพิจิตร นักเรียนพบว่าทั้งสองท้องถิ่นมีความเหมือนและความแตกต่างกันอย่างไร ทั้งในด้านรูปแบบ วัสดุ การใช้ประโยชน์ ความเชื่อ และวิธีการสร้างสรรค์ผลงาน โดยเฉพาะการนำความรู้ทางคณิตศาสตร์มาใช้ในการสร้างสรรค์ผลงานของแต่ละท้องถิ่น
+                        </div>
+                        ${renderAnswer(formState.m3_q1)}
+                    </div>
+
+                    <!-- Mission 3 Q2 -->
+                    <div class="a4-export-card">
+                        <div style="font-weight: 700; color: #111827;">
+                            2. นักเรียนจะมีแนวทางในการอนุรักษ์และพัฒนาภูมิปัญญาท้องถิ่นจังหวัดพิจิตร ให้คงอยู่และสามารถสร้างคุณค่าแก่ชุมชนในอนาคตได้อย่างไร
+                        </div>
+                        ${renderAnswer(formState.m3_q2)}
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Directly generate and download an unclipped A4 PDF file to the user's device
+         * using a dedicated 760px off-screen renderer
          */
         async function downloadPDF() {
             if (typeof html2pdf === 'undefined') {
-                showToast('กำลังโหลดตัวสร้าง PDF กรุณาลองใหม่อีกครั้ง หรือใช้ปุ่มสั่งพิมพ์', 'error');
+                showToast('กำลังโหลดตัวสร้าง PDF กรุณาลองใหม่อีกครั้ง หรือใช้ปุ่มพิมพ์เอกสาร', 'error');
                 return;
             }
 
-            syncPrintViews();
-
             const overlay = document.getElementById('pdfLoadingOverlay');
-            const element = document.getElementById('worksheetDocument');
+            const topBtn = document.getElementById('topPdfBtn');
+            const bottomBtn = document.getElementById('bottomPdfBtn');
 
-            // Show loading overlay
+            const origTopHTML = topBtn ? topBtn.innerHTML : '';
+            const origBottomHTML = bottomBtn ? bottomBtn.innerHTML : '';
+
+            // Show loading UI on buttons and modal overlay
+            if (topBtn) {
+                topBtn.disabled = true;
+                topBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-lanna-gold"></i><span>กำลังสร้างไฟล์ PDF...</span>`;
+            }
+            if (bottomBtn) {
+                bottomBtn.disabled = true;
+                bottomBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-lanna-gold"></i><span>กำลังสร้างไฟล์ PDF...</span>`;
+            }
             overlay.classList.remove('hidden');
             overlay.classList.add('flex');
 
-            // Build clean filename using student's name and classroom
-            const fName = (formState.firstName || '').trim();
-            const lName = (formState.lastName || '').trim();
-            const room = (formState.classroom || '').trim();
-            const namePart = [fName, lName].filter(Boolean).join('_') || 'นักเรียน';
-            const roomPart = room ? `_${room}` : '';
-            const filename = `ใบกิจกรรมโคมล้านนา_${namePart}${roomPart}.pdf`;
+            // Build clean filename: ใบกิจกรรมโคมล้านนา_${firstName}_${lastName}_${classroom}.pdf
+            const fName = (formState.firstName || '').trim() || 'ชื่อ';
+            const lName = (formState.lastName || '').trim() || 'นามสกุล';
+            const room = (formState.classroom || '').trim() || 'ห้องเรียน';
+            const filename = `ใบกิจกรรมโคมล้านนา_${fName}_${lName}_${room}.pdf`;
 
-            // Temporarily apply clean A4 white document styling for capture
-            element.classList.add('pdf-export-mode');
+            // Create dedicated fixed-width (760px) off-screen export sandbox
+            const sandbox = document.createElement('div');
+            sandbox.id = 'pdfExportSandbox';
+            sandbox.innerHTML = buildCleanA4ExportHTML();
+            document.body.appendChild(sandbox);
 
-            // Scroll to top briefly to ensure accurate html2canvas viewport coordinates
-            const prevScrollY = window.scrollY;
-            window.scrollTo(0, 0);
-
-            // Allow fonts and layout reflow to settle
-            await new Promise(resolve => setTimeout(resolve, 250));
-
-            const opt = {
-                margin: [8, 8, 8, 8], // mm margins on A4
-                filename: filename,
-                image: { type: 'jpeg', quality: 0.95 },
-                html2canvas: {
-                    scale: 2,
-                    useCORS: true,
-                    logging: false,
-                    backgroundColor: '#FFFFFF',
-                    windowWidth: 820
-                },
-                jsPDF: {
-                    unit: 'mm',
-                    format: 'a4',
-                    orientation: 'portrait'
-                },
-                pagebreak: {
-                    mode: ['avoid-all', 'css', 'legacy']
-                }
-            };
+            const targetSheet = sandbox.firstElementChild;
 
             try {
-                await html2pdf().set(opt).from(element).save();
+                // Wait for Google Thai Fonts (Sarabun / Prompt) to finish loading so tone marks align cleanly
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+                await new Promise(resolve => setTimeout(resolve, 250));
+
+                const opt = {
+                    margin: [10, 10, 10, 10], // mm margins on A4
+                    filename: filename,
+                    image: { type: 'jpeg', quality: 0.95 },
+                    html2canvas: {
+                        scale: 2,
+                        useCORS: true,
+                        width: 760,
+                        windowWidth: 760,
+                        scrollX: 0,
+                        scrollY: 0,
+                        backgroundColor: '#FFFFFF',
+                        logging: false
+                    },
+                    jsPDF: {
+                        unit: 'mm',
+                        format: 'a4',
+                        orientation: 'portrait'
+                    },
+                    pagebreak: {
+                        mode: ['avoid-all', 'css', 'legacy']
+                    }
+                };
+
+                await html2pdf().set(opt).from(targetSheet).save();
                 showToast(`ดาวน์โหลดไฟล์ "${filename}" เรียบร้อยแล้ว`);
             } catch (err) {
                 console.error('PDF generation failed:', err);
-                showToast('เกิดข้อผิดพลาดในการสร้าง PDF กรุณาลองใช้ปุ่มสั่งพิมพ์แทน', 'error');
+                showToast('เกิดข้อผิดพลาดในการสร้าง PDF กรุณาลองใช้ปุ่มพิมพ์เอกสารแทน', 'error');
             } finally {
-                // Restore interactive dark-gold screen theme and scroll position
-                element.classList.remove('pdf-export-mode');
-                window.scrollTo(0, prevScrollY);
+                // Cleanly remove temporary off-screen DOM node and restore buttons
+                if (sandbox && sandbox.parentNode) {
+                    sandbox.parentNode.removeChild(sandbox);
+                }
+                if (topBtn) {
+                    topBtn.disabled = false;
+                    topBtn.innerHTML = origTopHTML;
+                }
+                if (bottomBtn) {
+                    bottomBtn.disabled = false;
+                    bottomBtn.innerHTML = origBottomHTML;
+                }
                 overlay.classList.add('hidden');
                 overlay.classList.remove('flex');
             }
