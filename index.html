@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf.js for Direct Client-Side PDF Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -191,6 +193,107 @@
                 color: #8B2626 !important;
             }
         }
+
+        /* Clean A4 Document Styling when generating direct PDF download */
+        .pdf-export-mode {
+            background: #FFFFFF !important;
+            color: #000000 !important;
+            width: 794px !important; /* Standard A4 width at 96 DPI */
+            max-width: 794px !important;
+            margin: 0 auto !important;
+            padding: 16px !important;
+        }
+
+        .pdf-export-mode .no-print {
+            display: none !important;
+        }
+
+        .pdf-export-mode .print-only {
+            display: block !important;
+        }
+
+        .pdf-export-mode .lanna-border {
+            border: 1.5px solid #8B2626 !important;
+            box-shadow: none !important;
+        }
+
+        .pdf-export-mode .header-banner {
+            background: #fdfbf7 !important;
+            color: #1a1a1a !important;
+            border: 2px solid #8B2626 !important;
+            padding: 14px !important;
+        }
+
+        .pdf-export-mode .header-banner * {
+            color: #1a1a1a !important;
+        }
+
+        .pdf-export-mode .badge-accent {
+            border: 1px solid #8B2626 !important;
+            background: #ffffff !important;
+            color: #8B2626 !important;
+        }
+
+        .pdf-export-mode .bg-lanna-cream {
+            background: #FFFFFF !important;
+            padding: 16px !important;
+        }
+
+        .pdf-export-mode .lanna-card {
+            box-shadow: none !important;
+            border: 1px solid #9ca3af !important;
+            background: #FFFFFF !important;
+            margin-bottom: 12px !important;
+            padding: 12px 14px !important;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .pdf-export-mode .question-block {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .pdf-export-mode textarea.worksheet-input,
+        .pdf-export-mode .image-upload-controls {
+            display: none !important;
+        }
+
+        .pdf-export-mode .print-answer-box {
+            display: block !important;
+            min-height: 64px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 10px;
+            background-color: #fafafa !important;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #111827;
+            margin-top: 4px;
+        }
+
+        .pdf-export-mode .print-answer-empty {
+            background-image: repeating-linear-gradient(transparent, transparent 23px, #d1d5db 23px, #d1d5db 24px) !important;
+            min-height: 72px;
+        }
+
+        .pdf-export-mode input[type="text"],
+        .pdf-export-mode select {
+            border: none !important;
+            border-bottom: 1px dotted #374151 !important;
+            background: transparent !important;
+            padding: 2px 4px !important;
+            color: #000000 !important;
+            font-weight: 600 !important;
+        }
+
+        .pdf-export-mode .image-preview-frame {
+            border: 1px solid #9ca3af !important;
+            background: #ffffff !important;
+            height: 180px !important;
+        }
     </style>
 </head>
 <body class="min-h-screen pb-16">
@@ -203,24 +306,30 @@
                 <span class="font-heading font-semibold tracking-wider text-sm sm:text-base text-lanna-gold">ลายล้านนา | MATH LANNA CAMP</span>
             </div>
             
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <!-- Auto-save indicator -->
                 <div id="saveStatus" class="flex items-center gap-1.5 text-xs bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 px-3 py-1 rounded-full transition-all duration-300">
                     <i class="fa-solid fa-cloud-check text-emerald-400"></i>
                     <span>บันทึกข้อมูลอัตโนมัติแล้ว</span>
                 </div>
 
+                <!-- Direct Save PDF Button -->
+                <button type="button" onclick="downloadPDF()" class="flex items-center gap-1.5 bg-gradient-to-r from-lanna-red to-[#6b1a1a] text-white border border-lanna-gold/60 font-heading font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg shadow hover:brightness-110 active:scale-95 transition cursor-pointer">
+                    <i class="fa-solid fa-file-arrow-down text-lanna-gold"></i>
+                    <span>ดาวน์โหลด PDF</span>
+                </button>
+
                 <!-- Print Button -->
-                <button onclick="handlePrint()" class="flex items-center gap-1.5 bg-gradient-to-r from-lanna-goldDark via-lanna-gold to-lanna-goldDark text-lanna-dark font-heading font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg shadow hover:brightness-110 active:scale-95 transition cursor-pointer">
+                <button type="button" onclick="handlePrint()" class="flex items-center gap-1.5 bg-gradient-to-r from-lanna-goldDark via-lanna-gold to-lanna-goldDark text-lanna-dark font-heading font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg shadow hover:brightness-110 active:scale-95 transition cursor-pointer">
                     <i class="fa-solid fa-print"></i>
-                    <span>พิมพ์ / บันทึก PDF</span>
+                    <span class="hidden sm:inline">สั่งพิมพ์</span>
                 </button>
             </div>
         </div>
     </nav>
 
     <!-- Main Worksheet Container -->
-    <main class="main-container max-w-4xl mx-auto mt-6 px-3 sm:px-6">
+    <main id="worksheetDocument" class="main-container max-w-4xl mx-auto mt-6 px-3 sm:px-6">
         
         <!-- Decorative Top Banner -->
         <header class="header-banner lanna-border rounded-t-2xl bg-gradient-to-b from-[#1E232B] to-[#14171D] text-center p-6 sm:p-8 relative overflow-hidden">
@@ -318,7 +427,7 @@
                         <label for="groupSelect" class="block text-sm font-semibold text-lanna-brown mb-1">
                             กลุ่ม <span class="text-red-600">*</span>
                         </label>
-                        <div class="relative">
+                        <div class="no-print relative">
                             <select id="groupSelect" 
                                 class="w-full rounded-lg border border-amber-300 bg-lanna-paper px-3.5 py-2.5 text-sm sm:text-base font-medium text-gray-900 focus:border-lanna-goldDark focus:ring-2 focus:ring-lanna-gold/30 focus:outline-none transition cursor-pointer">
                                 <option value="">— เลือกกลุ่ม —</option>
@@ -330,6 +439,10 @@
                                 <option value="06 อาร์คิมิดีส (Archimedes)">06 อาร์คิมิดีส (Archimedes)</option>
                                 <option value="07 ธาเลสแห่งมิเลทัส (Thales of Miletus)">07 ธาเลสแห่งมิเลทัส (Thales of Miletus)</option>
                             </select>
+                        </div>
+                        <!-- Print & PDF representation for Group -->
+                        <div class="hidden print-only border-b border-dotted border-gray-600 py-1 font-semibold text-sm" id="printGroupDisplay">
+                            - ยังไม่ได้เลือกกลุ่ม -
                         </div>
                     </div>
                 </div>
@@ -580,14 +693,34 @@
                     <span>ล้างข้อมูลทั้งหมด</span>
                 </button>
 
-                <button type="button" onclick="handlePrint()" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-lanna-red to-[#6b1a1a] hover:brightness-110 text-white font-heading font-semibold text-base shadow-lg transition cursor-pointer">
-                    <i class="fa-solid fa-file-pdf text-lanna-gold"></i>
-                    <span>พิมพ์ใบกิจกรรม / บันทึกเป็น PDF</span>
-                </button>
+                <div class="w-full sm:w-auto flex flex-col sm:flex-row items-center gap-3">
+                    <button type="button" onclick="handlePrint()" class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-lanna-goldDark bg-lanna-goldLight/40 hover:bg-lanna-goldLight/70 text-lanna-brown font-heading font-semibold text-sm sm:text-base transition cursor-pointer">
+                        <i class="fa-solid fa-print"></i>
+                        <span>สั่งพิมพ์เอกสาร</span>
+                    </button>
+
+                    <button type="button" onclick="downloadPDF()" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-lanna-red to-[#6b1a1a] hover:brightness-110 text-white font-heading font-semibold text-sm sm:text-base shadow-lg transition cursor-pointer">
+                        <i class="fa-solid fa-file-arrow-down text-lanna-gold"></i>
+                        <span>บันทึกเป็นไฟล์ PDF ลงเครื่อง</span>
+                    </button>
+                </div>
             </footer>
 
         </div>
     </main>
+
+    <!-- PDF Generating Overlay -->
+    <div id="pdfLoadingOverlay" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 border-2 border-lanna-gold shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-lanna-red flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-gray-900 mb-1">กำลังสร้างไฟล์ PDF...</h3>
+            <p class="text-xs sm:text-sm text-gray-600">
+                ระบบกำลังจัดหน้ากระดาษ A4 รวมคำตอบและรูปภาพของนักเรียน กรุณารอสักครู่
+            </p>
+        </div>
+    </div>
 
     <!-- Custom Confirmation Modal (No native confirm/alert used) -->
     <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4">
@@ -870,10 +1003,16 @@
          * Sync form inputs to print-ready static containers
          */
         function syncPrintViews() {
-            // Sync Classroom display for print
+            // Sync Classroom display for print & PDF
             const printClassEl = document.getElementById('printClassroomDisplay');
             if (printClassEl) {
                 printClassEl.textContent = formState.classroom ? `ห้อง ${formState.classroom}` : 'ไม่ได้ระบุห้องเรียน';
+            }
+
+            // Sync Group display for print & PDF (avoids <select> clipping in html2canvas)
+            const printGroupEl = document.getElementById('printGroupDisplay');
+            if (printGroupEl) {
+                printGroupEl.textContent = formState.group ? formState.group : 'ไม่ได้ระบุกลุ่ม';
             }
 
             // Sync Textareas to Print Answer Boxes
@@ -893,11 +1032,83 @@
         }
 
         /**
-         * Prepare view and trigger browser print / Save as PDF
+         * Prepare view and trigger browser print
          */
         function handlePrint() {
             syncPrintViews();
             window.print();
+        }
+
+        /**
+         * Directly generate and download an A4 PDF file to the user's device using html2pdf.js
+         */
+        async function downloadPDF() {
+            if (typeof html2pdf === 'undefined') {
+                showToast('กำลังโหลดตัวสร้าง PDF กรุณาลองใหม่อีกครั้ง หรือใช้ปุ่มสั่งพิมพ์', 'error');
+                return;
+            }
+
+            syncPrintViews();
+
+            const overlay = document.getElementById('pdfLoadingOverlay');
+            const element = document.getElementById('worksheetDocument');
+
+            // Show loading overlay
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+
+            // Build clean filename using student's name and classroom
+            const fName = (formState.firstName || '').trim();
+            const lName = (formState.lastName || '').trim();
+            const room = (formState.classroom || '').trim();
+            const namePart = [fName, lName].filter(Boolean).join('_') || 'นักเรียน';
+            const roomPart = room ? `_${room}` : '';
+            const filename = `ใบกิจกรรมโคมล้านนา_${namePart}${roomPart}.pdf`;
+
+            // Temporarily apply clean A4 white document styling for capture
+            element.classList.add('pdf-export-mode');
+
+            // Scroll to top briefly to ensure accurate html2canvas viewport coordinates
+            const prevScrollY = window.scrollY;
+            window.scrollTo(0, 0);
+
+            // Allow fonts and layout reflow to settle
+            await new Promise(resolve => setTimeout(resolve, 250));
+
+            const opt = {
+                margin: [8, 8, 8, 8], // mm margins on A4
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.95 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    backgroundColor: '#FFFFFF',
+                    windowWidth: 820
+                },
+                jsPDF: {
+                    unit: 'mm',
+                    format: 'a4',
+                    orientation: 'portrait'
+                },
+                pagebreak: {
+                    mode: ['avoid-all', 'css', 'legacy']
+                }
+            };
+
+            try {
+                await html2pdf().set(opt).from(element).save();
+                showToast(`ดาวน์โหลดไฟล์ "${filename}" เรียบร้อยแล้ว`);
+            } catch (err) {
+                console.error('PDF generation failed:', err);
+                showToast('เกิดข้อผิดพลาดในการสร้าง PDF กรุณาลองใช้ปุ่มสั่งพิมพ์แทน', 'error');
+            } finally {
+                // Restore interactive dark-gold screen theme and scroll position
+                element.classList.remove('pdf-export-mode');
+                window.scrollTo(0, prevScrollY);
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }
         }
 
         /**
