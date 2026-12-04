@@ -712,8 +712,18 @@
                 </div>
             </footer>
 
+            <!-- Subtle Print-Only Credit Footer -->
+            <div class="hidden print-only text-right text-[10px] text-gray-500 mt-3 pt-1">
+                make with ❤️ by Pmeechup
+            </div>
+
         </div>
     </main>
+
+    <!-- Floating Bottom-Right Watermark (Screen View) -->
+    <div aria-hidden="true" class="no-print pointer-events-none select-none fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-30 bg-[#14171D]/80 backdrop-blur-xs border border-lanna-gold/30 text-lanna-goldLight/75 px-3 py-1 rounded-full text-[11px] sm:text-xs font-sans tracking-wide shadow-md">
+        make with ❤️ by <span class="font-semibold text-lanna-gold">Pmeechup</span>
+    </div>
 
     <!-- PDF Generating Overlay -->
     <div id="pdfLoadingOverlay" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4">
@@ -1193,6 +1203,11 @@
                             2. นักเรียนจะมีแนวทางในการอนุรักษ์และพัฒนาภูมิปัญญาท้องถิ่นจังหวัดพิจิตร ให้คงอยู่และสามารถสร้างคุณค่าแก่ชุมชนในอนาคตได้อย่างไร
                         </div>
                         ${renderAnswer(formState.m3_q2)}
+                    </div>
+
+                    <!-- Subtle PDF Footer Watermark -->
+                    <div style="text-align: right; font-size: 10.5px; color: #6B7280; margin-top: 8px; page-break-inside: avoid; break-inside: avoid;">
+                        make with ❤️ by Pmeechup
                     </div>
                 </div>
             `;
